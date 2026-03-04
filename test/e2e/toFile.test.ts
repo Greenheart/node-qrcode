@@ -1,4 +1,5 @@
 const test = require('node:test').test
+import type { TestContext } from "node:test" with { "resolution-mode": "import" }
 const fs = require('fs')
 const path = require('path')
 const os = require('os')
@@ -7,7 +8,7 @@ const QRCode = require('#lib/index.js')
 const Helpers = require('#test/helpers.js')
 const StreamMock = require('#test/mocks/writable-stream.js')
 
-test('toFile - no promise available', function (t) {
+test('toFile - no promise available', function (t: TestContext) {
   Helpers.removeNativePromise()
   const fileName = path.join(os.tmpdir(), 'qrimage.png')
 
@@ -20,7 +21,7 @@ test('toFile - no promise available', function (t) {
   Helpers.restoreNativePromise()
 })
 
-test('toFile', function (t) {
+test('toFile', function (t: TestContext) {
   const fileName = path.join(os.tmpdir(), 'qrimage.png')
 
   t.assert.throws(function () { QRCode.toFile('some text', function () {}) },
@@ -33,7 +34,7 @@ test('toFile', function (t) {
     'Should return a promise')
 })
 
-test('toFile png', function (t) {
+test('toFile png', function (t: TestContext) {
   const fileName = path.join(os.tmpdir(), 'qrimage.png')
   const expectedBase64Output = [
     'iVBORw0KGgoAAAANSUhEUgAAAHQAAAB0CAYAAABUmhYnAAAAAklEQVR4AewaftIAAAKzSU',
@@ -56,15 +57,15 @@ test('toFile png', function (t) {
 
   QRCode.toFile(fileName, 'i am a pony!', {
     errorCorrectionLevel: 'L'
-  }, function (err) {
+  }, function (err: Error) {
     t.assert.ok(!err, 'There should be no error')
 
-    fs.stat(fileName, function (err) {
+    fs.stat(fileName, function (err: Error) {
       t.assert.ok(!err,
         'Should save file with correct file name')
     })
 
-    fs.readFile(fileName, function (err, buffer) {
+    fs.readFile(fileName, function (err: Error, buffer: Buffer) {
       if (err) throw err
 
       t.assert.strictEqual(buffer.toString('base64'), expectedBase64Output,
@@ -75,19 +76,19 @@ test('toFile png', function (t) {
   QRCode.toFile(fileName, 'i am a pony!', {
     errorCorrectionLevel: 'L',
     type: 'png'
-  }, function (err) {
+  }, function (err: Error) {
     t.assert.ok(!err, 'There should be no errors if file type is specified')
   })
 
   QRCode.toFile(fileName, 'i am a pony!', {
     errorCorrectionLevel: 'L'
   }).then(function () {
-    fs.stat(fileName, function (err) {
+    fs.stat(fileName, function (err: Error) {
       t.assert.ok(!err,
         'Should save file with correct file name (promise)')
     })
 
-    fs.readFile(fileName, function (err, buffer) {
+    fs.readFile(fileName, function (err: Error, buffer: Buffer) {
       if (err) throw err
 
       t.assert.strictEqual(buffer.toString('base64'), expectedBase64Output,
@@ -100,20 +101,20 @@ test('toFile png', function (t) {
 
   QRCode.toFile(fileName, 'i am a pony!', {
     errorCorrectionLevel: 'L'
-  }, function (err) {
+  }, function (err: Error) {
     t.assert.ok(err, 'There should be an error')
   })
 
   QRCode.toFile(fileName, 'i am a pony!', {
     errorCorrectionLevel: 'L'
-  }).catch(function (err) {
+  }).catch(function (err: Error) {
     t.assert.ok(err, 'Should catch an error (promise)')
   })
 
   fsStub.restore()
 })
 
-test('toFile svg', function (t) {
+test('toFile svg', function (t: TestContext) {
   const fileName = path.join(os.tmpdir(), 'qrimage.svg')
   const expectedOutput = fs.readFileSync(
     path.join(__dirname, '/svg.expected.out'), 'UTF-8')
@@ -122,15 +123,15 @@ test('toFile svg', function (t) {
 
   QRCode.toFile(fileName, 'http://www.google.com', {
     errorCorrectionLevel: 'H'
-  }, function (err) {
+  }, function (err: Error) {
     t.assert.ok(!err, 'There should be no error')
 
-    fs.stat(fileName, function (err) {
+    fs.stat(fileName, function (err: Error) {
       t.assert.ok(!err,
         'Should save file with correct file name')
     })
 
-    fs.readFile(fileName, 'utf8', function (err, content) {
+    fs.readFile(fileName, 'utf8', function (err: Error, content: string) {
       if (err) throw err
       t.assert.strictEqual(content, expectedOutput,
         'Should write correct content')
@@ -140,19 +141,19 @@ test('toFile svg', function (t) {
   QRCode.toFile(fileName, 'http://www.google.com', {
     errorCorrectionLevel: 'H',
     type: 'svg'
-  }, function (err) {
+  }, function (err: Error) {
     t.assert.ok(!err, 'There should be no errors if file type is specified')
   })
 
   QRCode.toFile(fileName, 'http://www.google.com', {
     errorCorrectionLevel: 'H'
   }).then(function () {
-    fs.stat(fileName, function (err) {
+    fs.stat(fileName, function (err: Error) {
       t.assert.ok(!err,
         'Should save file with correct file name (promise)')
     })
 
-    fs.readFile(fileName, 'utf8', function (err, content) {
+    fs.readFile(fileName, 'utf8', function (err: Error, content: string) {
       if (err) throw err
       t.assert.strictEqual(content, expectedOutput,
         'Should write correct content (promise)')
@@ -160,7 +161,7 @@ test('toFile svg', function (t) {
   })
 })
 
-test('toFile utf8', function (t) {
+test('toFile utf8', function (t: TestContext) {
   const fileName = path.join(os.tmpdir(), 'qrimage.txt')
   const expectedOutput = [
     '                                 ',
@@ -183,15 +184,15 @@ test('toFile utf8', function (t) {
 
   t.plan(6)
 
-  QRCode.toFile(fileName, 'http://www.google.com', function (err) {
+  QRCode.toFile(fileName, 'http://www.google.com', function (err: Error) {
     t.assert.ok(!err, 'There should be no error')
 
-    fs.stat(fileName, function (err) {
+    fs.stat(fileName, function (err: Error) {
       t.assert.ok(!err,
         'Should save file with correct file name')
     })
 
-    fs.readFile(fileName, 'utf8', function (err, content) {
+    fs.readFile(fileName, 'utf8', function (err: Error, content: string) {
       if (err) throw err
       t.assert.strictEqual(content, expectedOutput,
         'Should write correct content')
@@ -201,18 +202,18 @@ test('toFile utf8', function (t) {
   QRCode.toFile(fileName, 'http://www.google.com', {
     errorCorrectionLevel: 'M',
     type: 'utf8'
-  }, function (err) {
+  }, function (err: Error) {
     t.assert.ok(!err, 'There should be no errors if file type is specified')
   })
 
   QRCode.toFile(fileName, 'http://www.google.com')
     .then(function () {
-      fs.stat(fileName, function (err) {
+      fs.stat(fileName, function (err: Error) {
         t.assert.ok(!err,
           'Should save file with correct file name (promise)')
       })
 
-      fs.readFile(fileName, 'utf8', function (err, content) {
+      fs.readFile(fileName, 'utf8', function (err: Error, content: string) {
         if (err) throw err
         t.assert.strictEqual(content, expectedOutput,
           'Should write correct content (promise)')
@@ -220,7 +221,7 @@ test('toFile utf8', function (t) {
     })
 })
 
-test('toFile manual segments', function (t) {
+test('toFile manual segments', function (t: TestContext) {
   const fileName = path.join(os.tmpdir(), 'qrimage.txt')
   const segs = [
     { data: 'ABCDEFG', mode: 'alphanumeric' },
@@ -246,15 +247,15 @@ test('toFile manual segments', function (t) {
 
   QRCode.toFile(fileName, segs, {
     errorCorrectionLevel: 'L'
-  }, function (err) {
+  }, function (err: Error) {
     t.assert.ok(!err, 'There should be no errors if text is not string')
 
-    fs.stat(fileName, function (err) {
+    fs.stat(fileName, function (err: Error) {
       t.assert.ok(!err,
         'Should save file with correct file name')
     })
 
-    fs.readFile(fileName, 'utf8', function (err, content) {
+    fs.readFile(fileName, 'utf8', function (err: Error, content: string) {
       if (err) throw err
       t.assert.strictEqual(content, expectedOutput,
         'Should write correct content')
