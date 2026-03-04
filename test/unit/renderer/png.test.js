@@ -2,8 +2,8 @@ const test = require('node:test').test
 const PNG = require('pngjs').PNG
 const sinon = require('sinon')
 const fs = require('fs')
-const QRCode = require('core/qrcode.js')
-const PngRenderer = require('renderer/png.js')
+const QRCode = require('#core/qrcode.js')
+const PngRenderer = require('#renderer/png.js')
 const StreamMock = require('../../mocks/writable-stream.js')
 
 test('PNG renderer interface', function (t) {

@@ -3,9 +3,9 @@ const fs = require('fs')
 const path = require('path')
 const os = require('os')
 const sinon = require('sinon')
-const QRCode = require('lib/index.js')
-const Helpers = require('test/helpers.js')
-const StreamMock = require('test/mocks/writable-stream.js')
+const QRCode = require('#lib/index.js')
+const Helpers = require('#test/helpers.js')
+const StreamMock = require('#test/mocks/writable-stream.js')
 
 test('toFile - no promise available', function (t) {
   Helpers.removeNativePromise()

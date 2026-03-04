@@ -29,11 +29,17 @@
   "scripts": {
     "lint": "standard",
     "pretest": "pnpm lint",
-    "test": "node --throw-deprecation --test",
-    "test:watch": "node --throw-deprecation --test --watch",
+    "test": "node --throw-deprecation --test --test-reporter test/test-reporter.ts",
+    "test:watch": "node --throw-deprecation --test --watch --test-reporter test/test-reporter.ts",
     "build": "rollup -c",
     "prepublish": "pnpm build",
     "browser": "node examples/clientsideserver.js"
+  },
+  "imports": {
+    "#core": "./src/lib/core/*",
+    "#renderer": "./src/lib/renderer/*",
+    "#lib": "./src/lib/*",
+    "#test": "./test/*"
   },
   "bin": {
     "qrcode": "./bin/qrcode"

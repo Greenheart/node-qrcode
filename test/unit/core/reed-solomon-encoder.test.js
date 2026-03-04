@@ -1,5 +1,5 @@
 const test = require('node:test').test
-const RS = require('core/reed-solomon-encoder.js')
+const RS = require('#core/reed-solomon-encoder.js')
 
 test('Reed-Solomon encoder', function (t) {
   let enc = new RS()

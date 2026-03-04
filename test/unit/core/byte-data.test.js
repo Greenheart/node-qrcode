@@ -1,7 +1,7 @@
 const test = require('node:test').test
-const BitBuffer = require('core/bit-buffer.js')
-const ByteData = require('core/byte-data.js')
-const Mode = require('core/mode.js')
+const BitBuffer = require('#core/bit-buffer.js')
+const ByteData = require('#core/byte-data.js')
+const Mode = require('#core/mode.js')
 
 test('Byte Data: String Input', function (t) {
   const text = '1234'

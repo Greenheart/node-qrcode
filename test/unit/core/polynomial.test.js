@@ -1,5 +1,5 @@
 const test = require('node:test').test
-const Poly = require('core/polynomial.js')
+const Poly = require('#core/polynomial.js')
 
 test('Generator polynomial', function (t) {
   const result = Poly.generateECPolynomial(0)

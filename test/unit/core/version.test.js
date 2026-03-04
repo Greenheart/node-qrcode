@@ -1,12 +1,12 @@
 const test = require('node:test').test
-const Version = require('core/version.js')
-const VersionCheck = require('core/version-check.js')
-const ECLevel = require('core/error-correction-level.js')
-const Mode = require('core/mode.js')
-const NumericData = require('core/numeric-data.js')
-const AlphanumericData = require('core/alphanumeric-data.js')
-const KanjiData = require('core/kanji-data.js')
-const ByteData = require('core/byte-data.js')
+const Version = require('#core/version.js')
+const VersionCheck = require('#core/version-check.js')
+const ECLevel = require('#core/error-correction-level.js')
+const Mode = require('#core/mode.js')
+const NumericData = require('#core/numeric-data.js')
+const AlphanumericData = require('#core/alphanumeric-data.js')
+const KanjiData = require('#core/kanji-data.js')
+const ByteData = require('#core/byte-data.js')
 
 const EC_LEVELS = [ECLevel.L, ECLevel.M, ECLevel.Q, ECLevel.H]
 

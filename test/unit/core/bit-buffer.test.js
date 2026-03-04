@@ -1,5 +1,5 @@
 const test = require('node:test').test
-const BitBuffer = require('core/bit-buffer.js')
+const BitBuffer = require('#core/bit-buffer.js')
 
 test('Bit Buffer', function (t) {
   const testData = 0x41 // 'A'

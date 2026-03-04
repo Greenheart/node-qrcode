@@ -1,5 +1,5 @@
 const test = require('node:test').test
-const pattern = require('core/alignment-pattern.js')
+const pattern = require('#core/alignment-pattern.js')
 
 /**
  * Row/column coordinates of the center module of each alignment pattern.

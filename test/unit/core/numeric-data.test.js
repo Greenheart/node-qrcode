@@ -1,7 +1,7 @@
 const test = require('node:test').test
-const BitBuffer = require('core/bit-buffer.js')
-const NumericData = require('core/numeric-data.js')
-const Mode = require('core/mode.js')
+const BitBuffer = require('#core/bit-buffer.js')
+const NumericData = require('#core/numeric-data.js')
+const Mode = require('#core/mode.js')
 
 const testData = [
   {

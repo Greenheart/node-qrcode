@@ -1,8 +1,8 @@
 const test = require('node:test').test
 const { createCanvas } = require('canvas')
-const QRCode = require('lib/index.js')
-const QRCodeBrowser = require('lib/browser.js')
-const Helpers = require('test/helpers.js')
+const QRCode = require('#lib/index.js')
+const QRCodeBrowser = require('#lib/browser.js')
+const Helpers = require('#test/helpers.js')
 
 test('toDataURL - no promise available', function (t) {
   Helpers.removeNativePromise()
