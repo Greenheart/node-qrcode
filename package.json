@@ -38,8 +38,6 @@
     "qrcode": "./bin/qrcode"
   },
   "dependencies": {
-    "@rollup/plugin-babel": "^6.1.0",
-    "@rollup/plugin-terser": "^0.4.4",
     "dijkstrajs": "^1.0.3",
     "pngjs": "^5.0.0",
     "yargs": "^17.7.2"
@@ -47,12 +45,13 @@
   "devDependencies": {
     "@babel/core": "^7.29.0",
     "@babel/preset-env": "^7.29.0",
-    "@rollup/plugin-commonjs": "^28.0.9",
-    "@rollup/plugin-node-resolve": "^15.3.1",
+    "@rollup/plugin-commonjs": "^29.0.0",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-babel": "^6.1.0",
+    "@rollup/plugin-terser": "^0.4.4",
     "browserify": "^16.5.2",
     "canvas": "^2.11.2",
     "canvasutil": "0.0.4",
-    "colors": "^1.4.0",
     "express": "^4.22.1",
     "htmlparser2": "^4.1.0",
     "rollup": "^4.59.0",
