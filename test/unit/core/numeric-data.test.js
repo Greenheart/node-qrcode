@@ -47,6 +47,6 @@ test('Numeric Data', function (t) {
 
     const bitBuffer = new BitBuffer()
     numericData.write(bitBuffer)
-    t.assert.strictEqual(bitBuffer.buffer, data.dataBit, 'Should write correct data to buffer')
+    t.assert.deepStrictEqual(bitBuffer.buffer, data.dataBit, 'Should write correct data to buffer')
   })
 })

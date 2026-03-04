@@ -34,6 +34,6 @@ test('Alphanumeric Data', function (t) {
 
     const bitBuffer = new BitBuffer()
     alphanumericData.write(bitBuffer)
-    t.assert.strictEqual(bitBuffer.buffer, data.dataBit, 'Should write correct data to buffer')
+    t.assert.deepStrictEqual(bitBuffer.buffer, data.dataBit, 'Should write correct data to buffer')
   })
 })

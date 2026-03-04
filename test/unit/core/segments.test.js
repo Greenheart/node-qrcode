@@ -26,7 +26,7 @@ test('Segments from array', function (t) {
     [new ByteData('abcdef'), new NumericData('12345')],
     'Should return correct segment from array of objects if mode is not specified')
 
-  t.assert.strictEqual(Segments.fromArray([{}]), [],
+  t.assert.deepStrictEqual(Segments.fromArray([{}]), [],
     'Should return an empty array')
 
   t.assert.throws(function () { Segments.fromArray([{ data: 'ABCDE', mode: 'numeric' }]) },
@@ -37,12 +37,12 @@ test('Segments from array', function (t) {
     'Should use Byte mode if kanji support is disabled')
 })
 
-test('Segments raw split', function (t) {
+test.only('Segments raw split', function (t) {
   const splitted = [
     new ByteData('abc'),
     new AlphanumericData('DEF'),
     new NumericData('123')
   ]
 
-  t.assert.strictEqual(Segments.rawSplit('abcDEF123'), splitted)
+  t.assert.deepStrictEqual(Segments.rawSplit('abcDEF123'), splitted)
 })

@@ -17,32 +17,32 @@ test('Utils getOptions', function (t) {
   t.assert.ok(Utils.getOptions,
     'getOptions should be defined')
 
-  t.assert.strictEqual(Utils.getOptions(), defaultOptions,
+  t.assert.deepStrictEqual(Utils.getOptions(), defaultOptions,
     'Should return default options if called without param')
 
-  t.assert.strictEqual(Utils.getOptions({ scale: 8 }).scale, 8,
+  t.assert.deepStrictEqual(Utils.getOptions({ scale: 8 }).scale, 8,
     'Should return correct scale value')
 
-  t.assert.strictEqual(Utils.getOptions({ width: 300 }).scale, 4,
+  t.assert.deepStrictEqual(Utils.getOptions({ width: 300 }).scale, 4,
     'Should reset scale value to default if width is set')
 
-  t.assert.strictEqual(Utils.getOptions({ margin: null }).margin, 4,
+  t.assert.deepStrictEqual(Utils.getOptions({ margin: null }).margin, 4,
     'Should return default margin if specified value is null')
 
-  t.assert.strictEqual(Utils.getOptions({ margin: -1 }).margin, 4,
+  t.assert.deepStrictEqual(Utils.getOptions({ margin: -1 }).margin, 4,
     'Should return default margin if specified value is < 0')
 
-  t.assert.strictEqual(Utils.getOptions({ margin: 20 }).margin, 20,
+  t.assert.deepStrictEqual(Utils.getOptions({ margin: 20 }).margin, 20,
     'Should return correct margin value')
 
-  t.assert.strictEqual(Utils.getOptions({ color: { dark: '#fff', light: '#000000' } }).color,
+  t.assert.deepStrictEqual(Utils.getOptions({ color: { dark: '#fff', light: '#000000' } }).color,
     {
       dark: { r: 255, g: 255, b: 255, a: 255, hex: '#ffffff' },
       light: { r: 0, g: 0, b: 0, a: 255, hex: '#000000' }
     },
     'Should return correct colors value from strings')
 
-  t.assert.strictEqual(Utils.getOptions({ color: { dark: 111, light: 999 } }).color,
+  t.assert.deepStrictEqual(Utils.getOptions({ color: { dark: 111, light: 999 } }).color,
     {
       dark: { r: 17, g: 17, b: 17, a: 255, hex: '#111111' },
       light: { r: 153, g: 153, b: 153, a: 255, hex: '#999999' }
@@ -59,26 +59,26 @@ test('Utils getOptions', function (t) {
 test('Utils getScale', function (t) {
   const symbolSize = 21
 
-  t.assert.strictEqual(Utils.getScale(symbolSize, { scale: 5 }), 5,
+  t.assert.deepStrictEqual(Utils.getScale(symbolSize, { scale: 5 }), 5,
     'Should return correct scale value')
 
-  t.assert.strictEqual(Utils.getScale(symbolSize, { width: 50, margin: 2 }), 2,
+  t.assert.deepStrictEqual(Utils.getScale(symbolSize, { width: 50, margin: 2 }), 2,
     'Should calculate correct scale from width and margin')
 
-  t.assert.strictEqual(Utils.getScale(symbolSize, { width: 21, margin: 2, scale: 4 }), 4,
+  t.assert.deepStrictEqual(Utils.getScale(symbolSize, { width: 21, margin: 2, scale: 4 }), 4,
     'Should return default scale if width is too small to contain the symbol')
 })
 
 test('Utils getImageWidth', function (t) {
   const symbolSize = 21
 
-  t.assert.strictEqual(Utils.getImageWidth(symbolSize, { scale: 5, margin: 0 }), 105,
+  t.assert.deepStrictEqual(Utils.getImageWidth(symbolSize, { scale: 5, margin: 0 }), 105,
     'Should return correct width value')
 
-  t.assert.strictEqual(Utils.getImageWidth(symbolSize, { width: 250, margin: 2 }), 250,
+  t.assert.deepStrictEqual(Utils.getImageWidth(symbolSize, { width: 250, margin: 2 }), 250,
     'Should return specified width value')
 
-  t.assert.strictEqual(Utils.getImageWidth(symbolSize, { width: 10, margin: 4, scale: 4 }), 116,
+  t.assert.deepStrictEqual(Utils.getImageWidth(symbolSize, { width: 10, margin: 4, scale: 4 }), 116,
     'Should ignore width option if too small to contain the symbol')
 })
 
@@ -119,7 +119,7 @@ test('Utils qrToImageData', function (t) {
 
   Utils.qrToImageData(imageData, sampleQrData, opts)
 
-  t.assert.strictEqual(imageData.length, expectedImageDataLength,
+  t.assert.deepStrictEqual(imageData.length, expectedImageDataLength,
     'Should return correct imageData length')
 
   imageData = []
@@ -128,6 +128,6 @@ test('Utils qrToImageData', function (t) {
 
   Utils.qrToImageData(imageData, sampleQrData, opts)
 
-  t.assert.strictEqual(imageData.length, expectedImageDataLength,
+  t.assert.deepStrictEqual(imageData.length, expectedImageDataLength,
     'Should return correct imageData length')
 })

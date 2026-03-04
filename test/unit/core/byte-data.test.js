@@ -17,7 +17,7 @@ test('Byte Data: String Input', function (t) {
 
   const bitBuffer = new BitBuffer()
   byteData.write(bitBuffer)
-  t.assert.strictEqual(bitBuffer.buffer, textByte, 'Should write correct data to buffer')
+  t.assert.deepStrictEqual(bitBuffer.buffer, textByte, 'Should write correct data to buffer')
 
   const byteDataUtf8 = new ByteData(utf8Text)
   t.assert.strictEqual(byteDataUtf8.getLength(), 12, 'Should return correct length for utf8 chars')
@@ -32,5 +32,5 @@ test('Byte Data: Byte Input', function (t) {
 
   const bitBuffer = new BitBuffer()
   byteData.write(bitBuffer)
-  t.assert.strictEqual(bitBuffer.buffer, bytes, 'Should write correct data to buffer')
+  t.assert.deepStrictEqual(bitBuffer.buffer, bytes, 'Should write correct data to buffer')
 })
