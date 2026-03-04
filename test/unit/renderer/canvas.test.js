@@ -183,7 +183,7 @@ test('CanvasRenderer renderToBlob', function (t) {
         'Should return a Blob object')
 
       t.equal(imageBlob.toString('base64'), '[object Blob]',
-        'Blob data cannot be converted to base64 econding')
+        'Blob data cannot be converted to base64 encoding')
 
       t.equal(imageBlob.size % 4, 0,
         'Should have a correct size')
