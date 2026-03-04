@@ -1,10 +1,11 @@
 const test = require('node:test').test
+import type { TestContext } from "node:test" with { "resolution-mode": "import" }
 const { createCanvas } = require('canvas')
 const QRCode = require('#lib/index.js')
 const QRCodeBrowser = require('#lib/browser.js')
 const Helpers = require('#test/helpers.js')
 
-test('toDataURL - no promise available', function (t) {
+test('toDataURL - no promise available', function (t: TestContext) {
   Helpers.removeNativePromise()
 
   t.assert.throws(function () { QRCode.toDataURL() },
@@ -34,7 +35,7 @@ test('toDataURL - no promise available', function (t) {
   Helpers.restoreNativePromise()
 })
 
-test('toDataURL - image/png', function (t) {
+test('toDataURL - image/png', function (t: TestContext) {
   const expectedDataURL = [
     'data:image/png;base64,',
     'iVBORw0KGgoAAAANSUhEUgAAAHQAAAB0CAYAAABUmhYnAAAAAklEQVR4AewaftIAAAKzSU',
@@ -96,7 +97,7 @@ test('toDataURL - image/png', function (t) {
   })
 })
 
-test('Canvas toDataURL - image/png', function (t) {
+test('Canvas toDataURL - image/png', function (t: TestContext) {
   const expectedDataURL = [
     'data:image/png;base64,',
     'iVBORw0KGgoAAAANSUhEUgAAAIQAAACECAYAAABRRIOnAAAABmJLR0QA/wD/AP+gvaeTAA',

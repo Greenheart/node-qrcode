@@ -1,11 +1,12 @@
 const test = require('node:test').test
+import type { TestContext } from "node:test" with { "resolution-mode": "import" }
 const Mode = require('#core/mode.js')
 const Segments = require('#core/segments.js')
 const NumericData = require('#core/numeric-data.js')
 const AlphanumericData = require('#core/alphanumeric-data.js')
 const ByteData = require('#core/byte-data.js')
 
-test('Segments from array', function (t) {
+test('Segments from array', function (t: TestContext) {
   t.assert.strictEqual(
     Segments.fromArray(['abcdef', '12345']),
     [new ByteData('abcdef'), new NumericData('12345')],
@@ -37,7 +38,7 @@ test('Segments from array', function (t) {
     'Should use Byte mode if kanji support is disabled')
 })
 
-test.only('Segments raw split', function (t) {
+test('Segments raw split', function (t: TestContext) {
   const splitted = [
     new ByteData('abc'),
     new AlphanumericData('DEF'),

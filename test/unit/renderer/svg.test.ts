@@ -1,20 +1,24 @@
 const test = require('node:test').test
+import type { TestContext } from "node:test" with { "resolution-mode": "import" }
+
 const sinon = require('sinon')
-const fs = require('fs')
+const fs = require('node:fs')
 const htmlparser = require('htmlparser2')
 const QRCode = require('#core/qrcode.js')
 const SvgRenderer = require('#renderer/svg.js')
 
-function getExpectedViewbox (size, margin) {
+function getExpectedViewbox (size: number, margin: number) {
   const expectedQrCodeSize = size + margin * 2
   return '0 0 ' + expectedQrCodeSize + ' ' + expectedQrCodeSize
 }
 
-function testSvgFragment (t, svgFragment, expectedTags) {
+type ExpectedTags = { name: string, attribs: {name: string, value: any}[]}[]
+
+function testSvgFragment(t: TestContext, svgFragment: string, expectedTags: ExpectedTags) {
   return new Promise(function (resolve, reject) {
     const parser = new htmlparser.Parser({
       onopentag: function (name, attribs) {
-        const tag = expectedTags.shift()
+        const tag = expectedTags.shift()!
 
         t.assert.strictEqual(tag.name, name,
           'Should have a ' + tag.name + ' tag')
@@ -26,7 +30,7 @@ function testSvgFragment (t, svgFragment, expectedTags) {
       },
 
       onend: function () {
-        resolve()
+        resolve(void 0)
       },
 
       onerror: function (e) {
@@ -39,12 +43,20 @@ function testSvgFragment (t, svgFragment, expectedTags) {
   })
 }
 
-function buildTest (t, data, opts, expectedTags) {
+/**
+ *
+ * @param {import('node:test').TestContext} t
+ * @param {any} data
+ * @param {*} opts
+ * @param {*} expectedTags
+ * @returns
+ */
+function buildTest (t: TestContext, data: any, opts: any, expectedTags: ExpectedTags) {
   const svg = SvgRenderer.render(data, opts)
   return testSvgFragment(t, svg, expectedTags.slice())
 }
 
-test('svgrender interface', function (t) {
+test('svgrender interface', function (t: TestContext) {
   t.assert.deepStrictEqual(typeof SvgRenderer.render, 'function',
     'Should have render function')
 
@@ -138,14 +150,14 @@ test('Svg render', function (t) {
   })
 })
 
-test('Svg renderToFile', function (t) {
+test('Svg renderToFile', function (t: TestContext) {
   const sampleQrData = QRCode.create('sample text', { version: 2 })
   const fileName = 'qrimage.svg'
   let fsStub = sinon.stub(fs, 'writeFile').callsArg(2)
 
   t.plan(5)
 
-  SvgRenderer.renderToFile(fileName, sampleQrData, function (err) {
+  SvgRenderer.renderToFile(fileName, sampleQrData, function (err: Error) {
     t.assert.ok(!err,
       'Should not generate errors with only qrData param')
 
@@ -156,7 +168,7 @@ test('Svg renderToFile', function (t) {
   SvgRenderer.renderToFile(fileName, sampleQrData, {
     margin: 10,
     scale: 1
-  }, function (err) {
+  }, function (err: Error) {
     t.assert.ok(!err,
       'Should not generate errors with options param')
 
@@ -167,7 +179,7 @@ test('Svg renderToFile', function (t) {
   fsStub.restore()
   fsStub = sinon.stub(fs, 'writeFile').callsArgWith(2, new Error())
 
-  SvgRenderer.renderToFile(fileName, sampleQrData, function (err) {
+  SvgRenderer.renderToFile(fileName, sampleQrData, function (err: Error) {
     t.assert.ok(err,
       'Should fail if error occurs during save')
   })

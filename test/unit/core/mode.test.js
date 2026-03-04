@@ -1,5 +1,5 @@
 const test = require('node:test').test
-const Mode = require('#core/mode')
+const Mode = require('#core/mode.js')
 
 test('Mode bits', function (t) {
   const EXPECTED_BITS = {

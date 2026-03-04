@@ -1,3 +1,5 @@
+import type { TestContext } from "node:test"
+
 const test = require('node:test').test
 const Version = require('#core/version.js')
 const VersionCheck = require('#core/version-check.js')
@@ -70,7 +72,7 @@ const EXPECTED_VERSION_BITS = [
   0x27541, 0x28C69
 ]
 
-test('Version validity', function (t) {
+test('Version validity', function (t: TestContext) {
   t.assert.ok(!VersionCheck.isValid(), 'Should return false if no input')
   t.assert.ok(!VersionCheck.isValid(''), 'Should return false if version is not a number')
   t.assert.ok(!VersionCheck.isValid(0), 'Should return false if version is not in range')
