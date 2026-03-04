@@ -765,7 +765,7 @@ The source code is based on the [QRCode for JavaScript](https://github.com/kazuh
 licenced under [MIT License](https://github.com/kazuhikoarase/qrcode-generator/blob/master/LICENSE).
 
 ## License
-[MIT](https://github.com/soldair/node-qrcode/blob/master/license)
+Source code is licensed under [MIT License](license).
 
-The word "QR Code" is registered trademark of:<br>
-DENSO WAVE INCORPORATED
+The word "QR Code" is registered trademark of [DENSO WAVE INCORPORATED](https://www.denso-wave.com)
+in Japan and other countries.
