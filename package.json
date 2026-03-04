@@ -72,6 +72,9 @@
       "build/",
       "examples/vendors/",
       "lib/core/regex.js"
+    ],
+    "globals": [
+      "Blob"
     ]
   }
 }
