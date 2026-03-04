@@ -40,25 +40,25 @@
   "dependencies": {
     "@rollup/plugin-babel": "^6.1.0",
     "@rollup/plugin-terser": "^0.4.4",
-    "dijkstrajs": "^1.0.1",
+    "dijkstrajs": "^1.0.3",
     "pngjs": "^5.0.0",
     "yargs": "^17.7.2"
   },
   "devDependencies": {
-    "@babel/core": "^7.9.0",
-    "@babel/preset-env": "^7.9.5",
+    "@babel/core": "^7.29.0",
+    "@babel/preset-env": "^7.29.0",
     "@rollup/plugin-commonjs": "^28.0.9",
     "@rollup/plugin-node-resolve": "^15.3.1",
-    "browserify": "^16.5.1",
-    "canvas": "^2.8.0",
+    "browserify": "^16.5.2",
+    "canvas": "^2.11.2",
     "canvasutil": "0.0.4",
     "colors": "^1.4.0",
-    "express": "^4.17.1",
+    "express": "^4.22.1",
     "htmlparser2": "^4.1.0",
     "rollup": "^4.59.0",
-    "sinon": "^9.0.2",
+    "sinon": "^9.2.4",
     "standard": "^16.0.4",
-    "tap": "^16.2.0"
+    "tap": "^16.3.10"
   },
   "repository": {
     "type": "git",
