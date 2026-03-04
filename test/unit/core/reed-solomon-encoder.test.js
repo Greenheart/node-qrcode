@@ -20,7 +20,7 @@ test('Reed-Solomon encoder', function (t) {
   t.assert.ok(genPoly, 'Generator polynomial should be defined')
 
   enc.initialize(3)
-  t.not(enc.genPoly, genPoly, 'Should reinitialize the generator polynomial')
+  t.assert.notEqual(enc.genPoly, genPoly, 'Should reinitialize the generator polynomial')
 
   enc = new RS(0)
   t.assert.ok(!enc.genPoly, 'Should not create a generator polynomial if degree is 0')
