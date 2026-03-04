@@ -39,8 +39,8 @@
   },
   "dependencies": {
     "dijkstrajs": "^1.0.3",
-    "pngjs": "^5.0.0",
-    "yargs": "^17.7.2"
+    "pngjs": "^7.0.0",
+    "yargs": "^18.0.0"
   },
   "devDependencies": {
     "@babel/core": "^7.29.0",
