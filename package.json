@@ -28,10 +28,10 @@
   "license": "MIT",
   "scripts": {
     "lint": "standard",
-    "pretest": "npm run lint",
+    "pretest": "pnpm lint",
     "test": "node --throw-deprecation test.js",
     "build": "rollup -c",
-    "prepublish": "npm run build",
+    "prepublish": "pnpm build",
     "browser": "node examples/clientsideserver.js"
   },
   "bin": {
@@ -49,7 +49,7 @@
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@rollup/plugin-babel": "^6.1.0",
     "@rollup/plugin-terser": "^0.4.4",
-    "browserify": "^16.5.2",
+    "browserify": "^17.0.1",
     "canvas": "^3.2.1",
     "canvasutil": "0.0.4",
     "express": "^4.22.1",
