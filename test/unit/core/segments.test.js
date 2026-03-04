@@ -35,8 +35,6 @@ test('Segments from array', function (t) {
   t.same(
     Segments.fromArray([{ data: '０１２３', mode: Mode.KANJI }]), [new ByteData('０１２３')],
     'Should use Byte mode if kanji support is disabled')
-
-  t.end()
 })
 
 test('Segments raw split', function (t) {
@@ -47,6 +45,4 @@ test('Segments raw split', function (t) {
   ]
 
   t.same(Segments.rawSplit('abcDEF123'), splitted)
-
-  t.end()
 })

@@ -75,8 +75,6 @@ test('Version validity', function (t) {
   t.notOk(VersionCheck.isValid(''), 'Should return false if version is not a number')
   t.notOk(VersionCheck.isValid(0), 'Should return false if version is not in range')
   t.notOk(VersionCheck.isValid(41), 'Should return false if version is not in range')
-
-  t.end()
 })
 
 test('Version from value', function (t) {
@@ -84,8 +82,6 @@ test('Version from value', function (t) {
   t.equal(Version.from('5'), 5, 'Should return correct version from a string')
   t.equal(Version.from(0, 1), 1, 'Should return default value if version is invalid')
   t.equal(Version.from(null, 1), 1, 'Should return default value if version is undefined')
-
-  t.end()
 })
 
 test('Version capacity', function (t) {
@@ -112,8 +108,6 @@ test('Version capacity', function (t) {
         EXPECTED_BYTE_CAPACITY[i - 1][l], 'Should return correct byte mode capacity')
     }
   }
-
-  t.end()
 })
 
 test('Version best match', function (t) {
@@ -162,8 +156,6 @@ test('Version best match', function (t) {
 
   t.equal(Version.getBestVersionForData([]), 1,
     'Should return 1 if array is empty')
-
-  t.end()
 })
 
 test('Version encoded info', function (t) {
@@ -178,6 +170,4 @@ test('Version encoded info', function (t) {
     const bch = Version.getEncodedBits(v)
     t.equal(bch, EXPECTED_VERSION_BITS[v - 7], 'Should return correct bits')
   }
-
-  t.end()
 })

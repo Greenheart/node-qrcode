@@ -5,8 +5,6 @@ const TerminalRenderer = require('#renderer/terminal.js')
 test('TerminalRenderer interface', function (t) {
   t.type(TerminalRenderer.render, 'function',
     'Should have render function')
-
-  t.end()
 })
 
 test('TerminalRenderer render big', function (t) {
@@ -32,8 +30,6 @@ test('TerminalRenderer render big', function (t) {
 
   t.type(str, 'string',
     'Should return a string if inverse option is set')
-
-  t.end()
 })
 
 test('TerminalRenderer render small', function (t) {
@@ -74,6 +70,4 @@ test('TerminalRenderer render small', function (t) {
 
   t.type(str, 'string',
     'Should return a string if inverse option is set')
-
-  t.end()
 })

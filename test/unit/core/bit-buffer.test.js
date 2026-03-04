@@ -15,6 +15,4 @@ test('Bit Buffer', function (t) {
   for (let i = 0; i < 8; i++) {
     t.same(bitBuffer.get(i), expectedDataBits[i], 'Should return correct bit value')
   }
-
-  t.end()
 })

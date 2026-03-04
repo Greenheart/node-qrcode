@@ -28,6 +28,4 @@ test('Reed-Solomon encoder', function (t) {
   enc = new RS(1)
   t.same(enc.encode(new Uint8Array([0])), new Uint8Array([0]),
     'Should return correct buffer')
-
-  t.end()
 })

@@ -9,8 +9,6 @@ test('Generator polynomial', function (t) {
   for (let e = 2; e <= 68; e++) {
     t.equal(Poly.generateECPolynomial(e).length, e + 1, 'Should return a number of coefficients equal to (degree + 1)')
   }
-
-  t.end()
 })
 
 test('Polynomial', function (t) {
@@ -24,6 +22,4 @@ test('Polynomial', function (t) {
   result = Poly.mod(p1, Poly.generateECPolynomial(2))
   t.ok(result instanceof Uint8Array, 'Should return an Uint8Array')
   t.equal(result.length, 2, 'Should return correct number of coefficients')
-
-  t.end()
 })

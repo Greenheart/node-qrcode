@@ -20,6 +20,4 @@ test('Format encoded info', function (t) {
       t.equal(bch, EXPECTED_FORMAT_BITS[l][p], 'Should return correct bits')
     }
   }
-
-  t.end()
 })

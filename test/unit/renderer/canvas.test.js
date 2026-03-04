@@ -9,8 +9,6 @@ test('CanvasRenderer interface', function (t) {
 
   t.type(CanvasRenderer.renderToDataURL, 'function',
     'Should have renderToDataURL function')
-
-  t.end()
 })
 
 test('CanvasRenderer render', function (t) {
@@ -50,8 +48,6 @@ test('CanvasRenderer render', function (t) {
 
   t.throws(function () { canvasEl = CanvasRenderer.render(sampleQrData) },
     'Should throw if canvas cannot be created')
-
-  t.end()
 })
 
 test('CanvasRenderer render to provided canvas', function (t) {
@@ -74,8 +70,6 @@ test('CanvasRenderer render to provided canvas', function (t) {
 
   t.equal(canvasEl.width, canvasEl.height,
     'Should be a square image')
-
-  t.end()
 })
 
 test('CanvasRenderer renderToDataURL', function (t) {
@@ -113,7 +107,6 @@ test('CanvasRenderer renderToDataURL', function (t) {
     'Should have a correct length')
 
   global.document = undefined
-  t.end()
 })
 
 test('CanvasRenderer renderToDataURL to provided canvas', function (t) {
@@ -142,8 +135,6 @@ test('CanvasRenderer renderToDataURL to provided canvas', function (t) {
   const b64png = url.split(',')[1]
   t.equal(b64png.length % 4, 0,
     'Should have a correct length')
-
-  t.end()
 })
 
 test('CanvasRenderer renderToBlob', function (t) {

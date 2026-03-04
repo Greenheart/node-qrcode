@@ -31,8 +31,6 @@ test('toDataURL - no promise available', function (t) {
   t.throws(function () { QRCodeBrowser.toDataURL('some text', {}) },
     'Should throw if a callback is not a function (browser)')
 
-  t.end()
-
   Helpers.restoreNativePromise()
 })
 

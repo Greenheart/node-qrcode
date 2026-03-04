@@ -39,8 +39,6 @@ test('QRCode interface', function (t) {
     qr = QRCode.create('AAAAA00000', { errorCorrectionLevel: 'quartile' })
     qr = QRCode.create('AAAAA00000', { errorCorrectionLevel: 'q' })
   }, 'Should accept errorCorrectionLevel as string')
-
-  t.end()
 })
 
 test('QRCode error correction', function (t) {
@@ -72,8 +70,6 @@ test('QRCode error correction', function (t) {
 
   qr = QRCode.create('ABCDEFG')
   t.equal(qr.errorCorrectionLevel, ECLevel.M, 'Should set default EC level to M')
-
-  t.end()
 })
 
 test('QRCode version', function (t) {
@@ -95,8 +91,6 @@ test('QRCode version', function (t) {
   t.doesNotThrow(function () {
     qr = QRCode.create('abcdefg', { version: 'invalid' })
   }, 'Should use best version if the one provided is invalid')
-
-  t.end()
 })
 
 test('QRCode capacity', function (t) {
@@ -110,6 +104,4 @@ test('QRCode capacity', function (t) {
 
   qr = QRCode.create([{ data: 'ABCDEFGHIL', mode: 'alphanumeric' }])
   t.equal(qr.version, 1, 'Should contain 10 alphanumeric characters')
-
-  t.end()
 })

@@ -21,16 +21,12 @@ test('Symbol size', function (t) {
   for (let i = 1; i <= 40; i++) {
     t.equal(Utils.getSymbolSize(i), EXPECTED_SYMBOL_SIZES[i - 1], 'Should return correct symbol size')
   }
-
-  t.end()
 })
 
 test('Symbol codewords', function (t) {
   for (let i = 1; i <= 40; i++) {
     t.ok(Utils.getSymbolTotalCodewords(i), 'Should return positive number')
   }
-
-  t.end()
 })
 
 test('BCH Digit', function (t) {
@@ -46,8 +42,6 @@ test('BCH Digit', function (t) {
     t.equal(Utils.getBCHDigit(d.data), d.bch,
       'Should return correct BCH for value: ' + d.data)
   })
-
-  t.end()
 })
 
 test('Set/Get SJIS function', function (t) {
@@ -68,6 +62,4 @@ test('Set/Get SJIS function', function (t) {
 
   t.equal(Utils.toSJIS('a'), 'test_a',
     'Should correctly call "toSJIS" function')
-
-  t.end()
 })

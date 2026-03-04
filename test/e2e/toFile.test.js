@@ -17,8 +17,6 @@ test('toFile - no promise available', function (t) {
   t.throws(function () { QRCode.toFile(fileName, 'some text', {}) },
     'Should throw if a callback is not a function')
 
-  t.end()
-
   Helpers.restoreNativePromise()
 })
 
@@ -33,8 +31,6 @@ test('toFile', function (t) {
 
   t.equal(typeof QRCode.toFile(fileName, 'some text').then, 'function',
     'Should return a promise')
-
-  t.end()
 })
 
 test('toFile png', function (t) {

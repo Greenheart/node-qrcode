@@ -50,8 +50,6 @@ test('svgrender interface', function (t) {
 
   t.type(SvgRenderer.renderToFile, 'function',
     'Should have renderToFile function')
-
-  t.end()
 })
 
 test('Svg render', function (t) {
@@ -136,7 +134,7 @@ test('Svg render', function (t) {
   ]))
 
   Promise.all(tests).then(function () {
-    t.end()
+
   })
 })
 

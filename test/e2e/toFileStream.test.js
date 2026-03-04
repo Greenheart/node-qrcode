@@ -23,7 +23,6 @@ test('toFileStream png', function (t) {
     'There should be no error')
 
   spy.restore()
-  t.end()
 })
 
 test('toFileStream png with write error', function (t) {

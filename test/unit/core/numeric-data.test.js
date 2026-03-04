@@ -49,6 +49,4 @@ test('Numeric Data', function (t) {
     numericData.write(bitBuffer)
     t.same(bitBuffer.buffer, data.dataBit, 'Should write correct data to buffer')
   })
-
-  t.end()
 })

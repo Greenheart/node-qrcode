@@ -16,6 +16,4 @@ test('Galois Field', function (t) {
   for (let j = 1; j < 255; j++) {
     t.equal(GF.mul(j, 255 - j), GF.mul(255 - j, j), 'Multiplication should be commutative')
   }
-
-  t.end()
 })

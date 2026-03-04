@@ -74,6 +74,4 @@ test('Alignment pattern - Positions', function (t) {
       })
     })
   }
-
-  t.end()
 })

@@ -18,8 +18,6 @@ test('PNG renderer interface', function (t) {
 
   t.type(PngRenderer.renderToFileStream, 'function',
     'Should have renderToFileStream function')
-
-  t.end()
 })
 
 test('PNG render', function (t) {
@@ -52,8 +50,6 @@ test('PNG render', function (t) {
   // modules: 25, margins: 10 * 2, scale: 1
   t.equal(png.width, 25 + 10 * 2,
     'Should have correct size')
-
-  t.end()
 })
 
 test('PNG renderToDataURL', function (t) {
@@ -138,6 +134,4 @@ test('PNG renderToFileStream', function (t) {
       scale: 1
     })
   }, 'Should not throw with options param')
-
-  t.end()
 })

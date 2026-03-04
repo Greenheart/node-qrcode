@@ -36,6 +36,4 @@ test('Alphanumeric Data', function (t) {
     alphanumericData.write(bitBuffer)
     t.same(bitBuffer.buffer, data.dataBit, 'Should write correct data to buffer')
   })
-
-  t.end()
 })

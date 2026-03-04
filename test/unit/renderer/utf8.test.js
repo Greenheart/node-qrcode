@@ -7,8 +7,6 @@ const Utf8Renderer = require('#renderer/utf8.js')
 test('Utf8Renderer interface', function (t) {
   t.type(Utf8Renderer.render, 'function',
     'Should have render function')
-
-  t.end()
 })
 
 test('Utf8Renderer render', function (t) {
@@ -27,8 +25,6 @@ test('Utf8Renderer render', function (t) {
 
   t.type(str, 'string',
     'Should return a string')
-
-  t.end()
 })
 
 test('Utf8 renderToFile', function (t) {

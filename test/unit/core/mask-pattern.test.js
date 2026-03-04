@@ -5,8 +5,6 @@ const MaskPattern = require('#core/mask-pattern.js')
 test('Mask pattern - Pattern references', function (t) {
   const patternsCount = Object.keys(MaskPattern.Patterns).length
   t.equal(patternsCount, 8, 'Should return 8 patterns')
-
-  t.end()
 })
 
 const expectedPattern000 = [
@@ -86,8 +84,6 @@ test('MaskPattern validity', function (t) {
   t.notOk(MaskPattern.isValid(''), 'Should return false if value is not a number')
   t.notOk(MaskPattern.isValid(-1), 'Should return false if value is not in range')
   t.notOk(MaskPattern.isValid(8), 'Should return false if value is not in range')
-
-  t.end()
 })
 
 test('MaskPattern from value', function (t) {
@@ -95,8 +91,6 @@ test('MaskPattern from value', function (t) {
   t.equal(MaskPattern.from('5'), 5, 'Should return correct mask pattern from a string')
   t.equal(MaskPattern.from(-1), undefined, 'Should return undefined if value is invalid')
   t.equal(MaskPattern.from(null), undefined, 'Should return undefined if value is null')
-
-  t.end()
 })
 
 test('Mask pattern - Apply mask', function (t) {
@@ -122,8 +116,6 @@ test('Mask pattern - Apply mask', function (t) {
   t.same(matrix.data, new Uint8Array([false, false, false, false]), 'Should leave reserved bit unchanged')
 
   t.throws(function () { MaskPattern.applyMask(-1, new BitMatrix(1)) }, 'Should throw if pattern is invalid')
-
-  t.end()
 })
 
 test('Mask pattern - Penalty N1', function (t) {
@@ -165,8 +157,6 @@ test('Mask pattern - Penalty N1', function (t) {
 
   t.equal(MaskPattern.getPenaltyN1(matrix), 20,
     'Should return correct penalty points')
-
-  t.end()
 })
 
 test('Mask pattern - Penalty N2', function (t) {
@@ -200,8 +190,6 @@ test('Mask pattern - Penalty N2', function (t) {
 
   t.equal(MaskPattern.getPenaltyN2(matrix), 36,
     'Should return correct penalty points')
-
-  t.end()
 })
 
 test('Mask pattern - Penalty N3', function (t) {
@@ -239,8 +227,6 @@ test('Mask pattern - Penalty N3', function (t) {
 
   t.equal(MaskPattern.getPenaltyN3(matrix), 280,
     'Should return correct penalty points')
-
-  t.end()
 })
 
 test('Mask pattern - Penalty N4', function (t) {
@@ -261,8 +247,6 @@ test('Mask pattern - Penalty N4', function (t) {
 
   t.equal(MaskPattern.getPenaltyN4(matrix3), 50,
     'Should return correct penalty points')
-
-  t.end()
 })
 
 test('Mask pattern - Best mask', function (t) {
@@ -286,6 +270,4 @@ test('Mask pattern - Best mask', function (t) {
 
   t.ok(mask >= 0 && mask < 8,
     'Should return a number in range 0,7')
-
-  t.end()
 })

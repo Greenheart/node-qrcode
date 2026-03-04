@@ -16,8 +16,6 @@ test('Error level from input value', function (t) {
   t.equal(ECLevel.from(ECLevel.L), ECLevel.L, 'Should return passed level if value is valid')
   t.equal(ECLevel.from(undefined, ECLevel.M), ECLevel.M, 'Should return default level if value is undefined')
   t.equal(ECLevel.from('', ECLevel.Q), ECLevel.Q, 'Should return default level if value is invalid')
-
-  t.end()
 })
 
 test('Error level validity', function (t) {
@@ -29,6 +27,4 @@ test('Error level validity', function (t) {
   t.notOk(ECLevel.isValid({}), 'Should return false if bit property is undefined')
   t.notOk(ECLevel.isValid({ bit: -1 }), 'Should return false if bit property value is < 0')
   t.notOk(ECLevel.isValid({ bit: 4 }), 'Should return false if bit property value is > 3')
-
-  t.end()
 })

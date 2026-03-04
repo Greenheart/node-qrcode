@@ -19,6 +19,4 @@ test('Bit Matrix', function (t) {
 
   bm.set(0, 1, false)
   t.notOk(bm.get(0, 1), 'Should correctly set bit to false')
-
-  t.end()
 })

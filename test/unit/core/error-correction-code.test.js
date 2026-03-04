@@ -24,8 +24,6 @@ test('Error correction codewords', function (t) {
 
   t.equal(ECCode.getTotalCodewordsCount(1), undefined,
     'Should return undefined if EC level is not specified')
-
-  t.end()
 })
 
 test('Error correction blocks', function (t) {
@@ -39,6 +37,4 @@ test('Error correction blocks', function (t) {
 
   t.equal(ECCode.getBlocksCount(1), undefined,
     'Should return undefined if EC level is not specified')
-
-  t.end()
 })

@@ -54,8 +54,6 @@ test('Utils getOptions', function (t) {
 
   t.throws(function () { Utils.getOptions({ color: { dark: '#aa' } }) },
     'Should throw if color is not in a valid hex format')
-
-  t.end()
 })
 
 test('Utils getScale', function (t) {
@@ -69,8 +67,6 @@ test('Utils getScale', function (t) {
 
   t.equal(Utils.getScale(symbolSize, { width: 21, margin: 2, scale: 4 }), 4,
     'Should return default scale if width is too small to contain the symbol')
-
-  t.end()
 })
 
 test('Utils getImageWidth', function (t) {
@@ -84,8 +80,6 @@ test('Utils getImageWidth', function (t) {
 
   t.equal(Utils.getImageWidth(symbolSize, { width: 10, margin: 4, scale: 4 }), 116,
     'Should ignore width option if too small to contain the symbol')
-
-  t.end()
 })
 
 test('Utils qrToImageData', function (t) {
@@ -136,6 +130,4 @@ test('Utils qrToImageData', function (t) {
 
   t.equal(imageData.length, expectedImageDataLength,
     'Should return correct imageData length')
-
-  t.end()
 })

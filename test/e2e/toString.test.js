@@ -26,8 +26,6 @@ test('toString - no promise available', function (t) {
   t.throws(function () { browser.toString('some text', {}) },
     'Should throw if a callback is not a function (browser)')
 
-  t.end()
-
   Helpers.restoreNativePromise()
 })
 

@@ -15,8 +15,6 @@ test('Mode bits', function (t) {
   t.equal(Mode.BYTE.bit, EXPECTED_BITS.byte)
   t.equal(Mode.KANJI.bit, EXPECTED_BITS.kanji)
   t.equal(Mode.MIXED.bit, EXPECTED_BITS.mixed)
-
-  t.end()
 })
 
 test('Char count bits', function (t) {
@@ -54,8 +52,6 @@ test('Char count bits', function (t) {
 
   t.throws(function () { Mode.getCharCountIndicator(Mode.BYTE, 0) },
     'Should throw if version is invalid')
-
-  t.end()
 })
 
 test('Best mode', function (t) {
@@ -76,8 +72,6 @@ test('Best mode', function (t) {
     t.equal(Mode.getBestModeForData(data), EXPECTED_MODE[data],
       'Should return mode ' + Mode.toString(EXPECTED_MODE[data]) + ' for data: ' + data)
   })
-
-  t.end()
 })
 
 test('Is valid', function (t) {
@@ -89,8 +83,6 @@ test('Is valid', function (t) {
   t.notOk(Mode.isValid(undefined))
   t.notOk(Mode.isValid({ bit: 1 }))
   t.notOk(Mode.isValid({ ccBits: [] }))
-
-  t.end()
 })
 
 test('From value', function (t) {
@@ -112,8 +104,6 @@ test('From value', function (t) {
 
   t.equal(Mode.from(null, Mode.NUMERIC), Mode.NUMERIC,
     'Should return default value if mode undefined')
-
-  t.end()
 })
 
 test('To string', function (t) {
@@ -123,6 +113,4 @@ test('To string', function (t) {
   t.equal(Mode.toString(Mode.KANJI), 'Kanji')
 
   t.throws(function () { Mode.toString({}) }, 'Should throw if mode is invalid')
-
-  t.end()
 })

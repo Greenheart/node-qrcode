@@ -16,8 +16,6 @@ test('Regex', function (t) {
 
   t.ok(Regex.BYTE_KANJI instanceof RegExp,
     'Should export a regex for BYTE_KANJI')
-
-  t.end()
 })
 
 test('Regex test', function (t) {
@@ -34,6 +32,4 @@ test('Regex test', function (t) {
   t.notOk(Regex.testKanji('123456'), 'Should return false if is not a kanji')
   t.notOk(Regex.testKanji('ABC123'), 'Should return false if is not a kanji')
   t.notOk(Regex.testKanji('abcdef'), 'Should return false if is not a kanji')
-
-  t.end()
 })

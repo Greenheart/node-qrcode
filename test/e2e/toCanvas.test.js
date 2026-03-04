@@ -28,8 +28,6 @@ test('toCanvas - no promise available', function (t) {
   t.throws(function () { QRCode.toCanvas(canvasEl, 'some text', {}) },
     'Should throw if callback is not a function')
 
-  t.end()
-
   global.document = undefined
   Helpers.restoreNativePromise()
 })
