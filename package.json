@@ -29,7 +29,7 @@
   "scripts": {
     "lint": "standard",
     "pretest": "pnpm lint",
-    "test": "node --throw-deprecation --test --test-reporter test/test-reporter.ts",
+    "test": "node --throw-deprecation --test --test-reporter ./test/test-reporter.mts",
     "test:watch": "node --throw-deprecation --test --watch --test-reporter test/test-reporter.ts",
     "build": "rollup -c",
     "prepublish": "pnpm build",
