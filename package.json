@@ -29,7 +29,8 @@
   "scripts": {
     "lint": "standard",
     "pretest": "pnpm lint",
-    "test": "node --throw-deprecation test.js",
+    "test": "node --throw-deprecation --test",
+    "test:watch": "node --throw-deprecation --test --watch",
     "build": "rollup -c",
     "prepublish": "pnpm build",
     "browser": "node examples/clientsideserver.js"
@@ -45,9 +46,9 @@
   "devDependencies": {
     "@babel/core": "^7.29.0",
     "@babel/preset-env": "^7.29.0",
+    "@rollup/plugin-babel": "^6.1.0",
     "@rollup/plugin-commonjs": "^29.0.0",
     "@rollup/plugin-node-resolve": "^16.0.3",
-    "@rollup/plugin-babel": "^6.1.0",
     "@rollup/plugin-terser": "^0.4.4",
     "browserify": "^17.0.1",
     "canvas": "^3.2.1",
@@ -56,8 +57,7 @@
     "htmlparser2": "^10.1.0",
     "rollup": "^4.59.0",
     "sinon": "^21.0.1",
-    "standard": "^17.1.2",
-    "tap": "^21.6.2"
+    "standard": "^17.1.2"
   },
   "type": "commonjs",
   "repository": {

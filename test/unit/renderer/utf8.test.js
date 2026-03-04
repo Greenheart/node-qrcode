@@ -1,8 +1,8 @@
-const test = require('tap').test
+const test = require('node:test').test
 const sinon = require('sinon')
 const fs = require('fs')
-const QRCode = require('core/qrcode')
-const Utf8Renderer = require('renderer/utf8')
+const QRCode = require('core/qrcode.js')
+const Utf8Renderer = require('renderer/utf8.js')
 
 test('Utf8Renderer interface', function (t) {
   t.type(Utf8Renderer.render, 'function',

@@ -1,8 +1,8 @@
-const test = require('tap').test
-const QRCode = require('lib')
-const QRCodeBrowser = require('lib/browser')
+const test = require('node:test').test
 const { createCanvas } = require('canvas')
-const Helpers = require('test/helpers')
+const QRCode = require('lib/index.js')
+const QRCodeBrowser = require('lib/browser.js')
+const Helpers = require('test/helpers.js')
 
 test('toDataURL - no promise available', function (t) {
   Helpers.removeNativePromise()

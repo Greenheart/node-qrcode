@@ -1,6 +1,6 @@
-const test = require('tap').test
-const BitMatrix = require('core/bit-matrix')
-const MaskPattern = require('core/mask-pattern')
+const test = require('node:test').test
+const BitMatrix = require('core/bit-matrix.js')
+const MaskPattern = require('core/mask-pattern.js')
 
 test('Mask pattern - Pattern references', function (t) {
   const patternsCount = Object.keys(MaskPattern.Patterns).length

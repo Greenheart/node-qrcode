@@ -1,5 +1,5 @@
-const test = require('tap').test
-const ECLevel = require('core/error-correction-level')
+const test = require('node:test').test
+const ECLevel = require('core/error-correction-level.js')
 
 const EC_LEVELS = [ECLevel.L, ECLevel.M, ECLevel.Q, ECLevel.H]
 

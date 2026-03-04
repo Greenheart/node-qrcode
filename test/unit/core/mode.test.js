@@ -1,4 +1,4 @@
-const test = require('tap').test
+const test = require('node:test').test
 const Mode = require('core/mode')
 
 test('Mode bits', function (t) {

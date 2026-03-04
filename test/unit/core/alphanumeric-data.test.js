@@ -1,7 +1,7 @@
-const test = require('tap').test
-const BitBuffer = require('core/bit-buffer')
-const AlphanumericData = require('core/alphanumeric-data')
-const Mode = require('core/mode')
+const test = require('node:test').test
+const BitBuffer = require('core/bit-buffer.js')
+const AlphanumericData = require('core/alphanumeric-data.js')
+const Mode = require('core/mode.js')
 
 const testData = [
   {

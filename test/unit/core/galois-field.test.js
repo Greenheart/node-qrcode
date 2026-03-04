@@ -1,5 +1,5 @@
-const test = require('tap').test
-const GF = require('core/galois-field')
+const test = require('node:test').test
+const GF = require('core/galois-field.js')
 
 test('Galois Field', function (t) {
   t.throws(function () { GF.log(0) }, 'Should throw for log(n) with n < 1')

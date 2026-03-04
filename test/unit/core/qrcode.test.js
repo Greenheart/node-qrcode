@@ -1,7 +1,7 @@
-const test = require('tap').test
-const ECLevel = require('core/error-correction-level')
-const Version = require('core/version')
-const QRCode = require('core/qrcode')
+const test = require('node:test').test
+const ECLevel = require('core/error-correction-level.js')
+const Version = require('core/version.js')
+const QRCode = require('core/qrcode.js')
 
 test('QRCode interface', function (t) {
   t.type(QRCode.create, 'function', 'Should have "create" function')

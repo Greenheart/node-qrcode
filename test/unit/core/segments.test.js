@@ -1,9 +1,9 @@
-const test = require('tap').test
-const Mode = require('core/mode')
-const Segments = require('core/segments')
-const NumericData = require('core/numeric-data')
-const AlphanumericData = require('core/alphanumeric-data')
-const ByteData = require('core/byte-data')
+const test = require('node:test').test
+const Mode = require('core/mode.js')
+const Segments = require('core/segments.js')
+const NumericData = require('core/numeric-data.js')
+const AlphanumericData = require('core/alphanumeric-data.js')
+const ByteData = require('core/byte-data.js')
 
 test('Segments from array', function (t) {
   t.same(

@@ -1,5 +1,5 @@
-const test = require('tap').test
-const Utils = require('renderer/utils')
+const test = require('node:test').test
+const Utils = require('renderer/utils.js')
 
 test('Utils getOptions', function (t) {
   const defaultOptions = {

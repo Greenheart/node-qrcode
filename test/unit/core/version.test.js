@@ -1,12 +1,12 @@
-const test = require('tap').test
-const Version = require('core/version')
-const VersionCheck = require('core/version-check')
-const ECLevel = require('core/error-correction-level')
-const Mode = require('core/mode')
-const NumericData = require('core/numeric-data')
-const AlphanumericData = require('core/alphanumeric-data')
-const KanjiData = require('core/kanji-data')
-const ByteData = require('core/byte-data')
+const test = require('node:test').test
+const Version = require('core/version.js')
+const VersionCheck = require('core/version-check.js')
+const ECLevel = require('core/error-correction-level.js')
+const Mode = require('core/mode.js')
+const NumericData = require('core/numeric-data.js')
+const AlphanumericData = require('core/alphanumeric-data.js')
+const KanjiData = require('core/kanji-data.js')
+const ByteData = require('core/byte-data.js')
 
 const EC_LEVELS = [ECLevel.L, ECLevel.M, ECLevel.Q, ECLevel.H]
 

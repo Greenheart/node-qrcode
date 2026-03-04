@@ -1,9 +1,9 @@
-const test = require('tap').test
+const test = require('node:test').test
 const sinon = require('sinon')
 const fs = require('fs')
 const htmlparser = require('htmlparser2')
-const QRCode = require('core/qrcode')
-const SvgRenderer = require('renderer/svg')
+const QRCode = require('core/qrcode.js')
+const SvgRenderer = require('renderer/svg.js')
 
 function getExpectedViewbox (size, margin) {
   const expectedQrCodeSize = size + margin * 2

@@ -1,7 +1,7 @@
-const test = require('tap').test
+const test = require('node:test').test
 const { Canvas, createCanvas } = require('canvas')
-const QRCode = require('core/qrcode')
-const CanvasRenderer = require('renderer/canvas')
+const QRCode = require('core/qrcode.js')
+const CanvasRenderer = require('renderer/canvas.js')
 
 test('CanvasRenderer interface', function (t) {
   t.type(CanvasRenderer.render, 'function',

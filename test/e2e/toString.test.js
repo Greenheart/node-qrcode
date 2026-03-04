@@ -1,9 +1,9 @@
-const test = require('tap').test
+const test = require('node:test').test
 const fs = require('fs')
 const path = require('path')
-const QRCode = require('lib')
-const browser = require('lib/browser')
-const Helpers = require('test/helpers')
+const QRCode = require('lib/index.js')
+const browser = require('lib/browser.js')
+const Helpers = require('test/helpers.js')
 
 test('toString - no promise available', function (t) {
   Helpers.removeNativePromise()

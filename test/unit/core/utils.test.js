@@ -1,5 +1,5 @@
-const test = require('tap').test
-const Utils = require('core/utils')
+const test = require('node:test').test
+const Utils = require('core/utils.js')
 
 /**
  * QR Code sizes. Each element refers to a version

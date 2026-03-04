@@ -1,7 +1,7 @@
-const test = require('tap').test
+const test = require('node:test').test
 const sinon = require('sinon')
-const QRCode = require('lib')
-const StreamMock = require('../mocks/writable-stream')
+const QRCode = require('lib(index.js')
+const StreamMock = require('../mocks/writable-stream.js')
 
 test('toFileStream png', function (t) {
   t.throws(function () { QRCode.toFileStream('some text') },

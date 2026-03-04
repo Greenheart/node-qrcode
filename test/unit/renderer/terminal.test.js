@@ -1,6 +1,6 @@
-const test = require('tap').test
-const QRCode = require('core/qrcode')
-const TerminalRenderer = require('renderer/terminal')
+const test = require('node:test').test
+const QRCode = require('core/qrcode.js')
+const TerminalRenderer = require('renderer/terminal.js')
 
 test('TerminalRenderer interface', function (t) {
   t.type(TerminalRenderer.render, 'function',
