@@ -1,5 +1,5 @@
 # node-qrcode
-> QR code/2d barcode generator.
+> Generate Quick Response (QR) codes using JavaScript in a browser, server side code, or using a command line tool.
 
 - [Highlights](#highlights)
 - [Installation](#installation)
