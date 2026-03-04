@@ -8,22 +8,22 @@ const Helpers = require('#test/helpers.js')
 test('toString - no promise available', function (t) {
   Helpers.removeNativePromise()
 
-  t.throws(function () { QRCode.toString() },
+  t.assert.throws(function () { QRCode.toString() },
     'Should throw if text is not provided')
 
-  t.throws(function () { QRCode.toString('some text') },
+  t.assert.throws(function () { QRCode.toString('some text') },
     'Should throw if a callback is not provided')
 
-  t.throws(function () { QRCode.toString('some text', {}) },
+  t.assert.throws(function () { QRCode.toString('some text', {}) },
     'Should throw if a callback is not a function')
 
-  t.throws(function () { QRCode.toString() },
+  t.assert.throws(function () { QRCode.toString() },
     'Should throw if text is not provided (browser)')
 
-  t.throws(function () { browser.toString('some text') },
+  t.assert.throws(function () { browser.toString('some text') },
     'Should throw if a callback is not provided (browser)')
 
-  t.throws(function () { browser.toString('some text', {}) },
+  t.assert.throws(function () { browser.toString('some text', {}) },
     'Should throw if a callback is not a function (browser)')
 
   Helpers.restoreNativePromise()
@@ -32,21 +32,21 @@ test('toString - no promise available', function (t) {
 test('toString', function (t) {
   t.plan(5)
 
-  t.throws(function () { QRCode.toString() },
+  t.assert.throws(function () { QRCode.toString() },
     'Should throw if text is not provided')
 
   QRCode.toString('some text', function (err, str) {
-    t.ok(!err, 'There should be no error')
-    t.equal(typeof str, 'string',
+    t.assert.ok(!err, 'There should be no error')
+    t.assert.strictEqual(typeof str, 'string',
       'Should return a string')
   })
 
-  t.equal(typeof QRCode.toString('some text').then, 'function',
+  t.assert.strictEqual(typeof QRCode.toString('some text').then, 'function',
     'Should return a promise')
 
   QRCode.toString('some text', { errorCorrectionLevel: 'L' })
     .then(function (str) {
-      t.equal(typeof str, 'string',
+      t.assert.strictEqual(typeof str, 'string',
         'Should return a string')
     })
 })
@@ -54,21 +54,21 @@ test('toString', function (t) {
 test('toString (browser)', function (t) {
   t.plan(5)
 
-  t.throws(function () { browser.toString() },
+  t.assert.throws(function () { browser.toString() },
     'Should throw if text is not provided')
 
   browser.toString('some text', function (err, str) {
-    t.ok(!err, 'There should be no error (browser)')
-    t.equal(typeof str, 'string',
+    t.assert.ok(!err, 'There should be no error (browser)')
+    t.assert.strictEqual(typeof str, 'string',
       'Should return a string (browser)')
   })
 
-  t.equal(typeof browser.toString('some text').then, 'function',
+  t.assert.strictEqual(typeof browser.toString('some text').then, 'function',
     'Should return a promise')
 
   browser.toString('some text', { errorCorrectionLevel: 'L' })
     .then(function (str) {
-      t.equal(typeof str, 'string',
+      t.assert.strictEqual(typeof str, 'string',
         'Should return a string')
     })
 })
@@ -82,8 +82,8 @@ test('toString svg', function (t) {
     errorCorrectionLevel: 'H',
     type: 'svg'
   }, function (err, code) {
-    t.ok(err, 'there should be an error ')
-    t.notOk(code, 'string should be null')
+    t.assert.ok(err, 'there should be an error ')
+    t.assert.ok(!code, 'string should be null')
   })
 
   fs.readFile(file, 'utf8', function (err, expectedSvg) {
@@ -93,8 +93,8 @@ test('toString svg', function (t) {
       errorCorrectionLevel: 'H',
       type: 'svg'
     }, function (err, code) {
-      t.ok(!err, 'There should be no error')
-      t.equal(code, expectedSvg, 'should output a valid svg')
+      t.assert.ok(!err, 'There should be no error')
+      t.assert.strictEqual(code, expectedSvg, 'should output a valid svg')
     })
   })
 
@@ -103,7 +103,7 @@ test('toString svg', function (t) {
     errorCorrectionLevel: 'H',
     type: 'svg'
   }).catch(function (err) {
-    t.ok(err, 'there should be an error (promise)')
+    t.assert.ok(err, 'there should be an error (promise)')
   })
 
   fs.readFile(file, 'utf8', function (err, expectedSvg) {
@@ -113,7 +113,7 @@ test('toString svg', function (t) {
       errorCorrectionLevel: 'H',
       type: 'svg'
     }).then(function (code) {
-      t.equal(code, expectedSvg, 'should output a valid svg (promise)')
+      t.assert.strictEqual(code, expectedSvg, 'should output a valid svg (promise)')
     })
   })
 })
@@ -130,15 +130,15 @@ test('toString browser svg', function (t) {
       errorCorrectionLevel: 'H',
       type: 'svg'
     }, function (err, code) {
-      t.ok(!err, 'There should be no error')
-      t.equal(code, expectedSvg, 'should output a valid svg')
+      t.assert.ok(!err, 'There should be no error')
+      t.assert.strictEqual(code, expectedSvg, 'should output a valid svg')
     })
 
     browser.toString('http://www.google.com', {
       errorCorrectionLevel: 'H',
       type: 'svg'
     }).then(function (code) {
-      t.equal(code, expectedSvg, 'should output a valid svg (promise)')
+      t.assert.strictEqual(code, expectedSvg, 'should output a valid svg (promise)')
     })
   })
 })
@@ -170,21 +170,21 @@ test('toString utf8', function (t) {
     errorCorrectionLevel: 'H',
     type: 'utf8'
   }, function (err, code) {
-    t.ok(err, 'there should be an error ')
-    t.notOk(code, 'string should be null')
+    t.assert.ok(err, 'there should be an error ')
+    t.assert.ok(!code, 'string should be null')
   })
 
   QRCode.toString('http://www.google.com', {
     errorCorrectionLevel: 'M',
     type: 'utf8'
   }, function (err, code) {
-    t.ok(!err, 'There should be no error')
-    t.equal(code, expectedUtf8, 'should output a valid symbol')
+    t.assert.ok(!err, 'There should be no error')
+    t.assert.strictEqual(code, expectedUtf8, 'should output a valid symbol')
   })
 
   QRCode.toString('http://www.google.com', function (err, code) {
-    t.ok(!err, 'There should be no error')
-    t.equal(code, expectedUtf8,
+    t.assert.ok(!err, 'There should be no error')
+    t.assert.strictEqual(code, expectedUtf8,
       'Should output a valid symbol with default options')
   })
 
@@ -193,18 +193,18 @@ test('toString utf8', function (t) {
     errorCorrectionLevel: 'H',
     type: 'utf8'
   }).catch(function (err) {
-    t.ok(err, 'there should be an error (promise)')
+    t.assert.ok(err, 'there should be an error (promise)')
   })
 
   QRCode.toString('http://www.google.com', {
     errorCorrectionLevel: 'M',
     type: 'utf8'
   }).then(function (code) {
-    t.equal(code, expectedUtf8, 'should output a valid symbol (promise)')
+    t.assert.strictEqual(code, expectedUtf8, 'should output a valid symbol (promise)')
   })
 
   QRCode.toString('http://www.google.com').then(function (code) {
-    t.equal(code, expectedUtf8,
+    t.assert.strictEqual(code, expectedUtf8,
       'Should output a valid symbol with default options (promise)')
   })
 })
@@ -218,15 +218,15 @@ test('toString terminal', function (t) {
     errorCorrectionLevel: 'M',
     type: 'terminal'
   }, function (err, code) {
-    t.ok(!err, 'There should be no error')
-    t.equal(code + '\n', expectedTerminal, 'should output a valid symbol')
+    t.assert.ok(!err, 'There should be no error')
+    t.assert.strictEqual(code + '\n', expectedTerminal, 'should output a valid symbol')
   })
 
   QRCode.toString('http://www.google.com', {
     errorCorrectionLevel: 'M',
     type: 'terminal'
   }).then(function (code) {
-    t.equal(code + '\n', expectedTerminal, 'should output a valid symbol (promise)')
+    t.assert.strictEqual(code + '\n', expectedTerminal, 'should output a valid symbol (promise)')
   })
 })
 
@@ -253,7 +253,7 @@ test('toString byte-input', function (t) {
   t.plan(2)
 
   QRCode.toString([{ data: byteInput, mode: 'byte' }], { errorCorrectionLevel: 'L' }, (err, code) => {
-    t.ok(!err, 'there should be no error')
-    t.equal(code, expectedOutput, 'should output the correct code')
+    t.assert.ok(!err, 'there should be no error')
+    t.assert.strictEqual(code, expectedOutput, 'should output the correct code')
   })
 })

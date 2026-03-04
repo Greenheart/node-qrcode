@@ -28,12 +28,12 @@ test('Alphanumeric Data', function (t) {
   testData.forEach(function (data) {
     const alphanumericData = new AlphanumericData(data.data)
 
-    t.equal(alphanumericData.mode, Mode.ALPHANUMERIC, 'Mode should be ALPHANUMERIC')
-    t.equal(alphanumericData.getLength(), data.length, 'Should return correct length')
-    t.equal(alphanumericData.getBitsLength(), data.bitLength, 'Should return correct bit length')
+    t.assert.strictEqual(alphanumericData.mode, Mode.ALPHANUMERIC, 'Mode should be ALPHANUMERIC')
+    t.assert.strictEqual(alphanumericData.getLength(), data.length, 'Should return correct length')
+    t.assert.strictEqual(alphanumericData.getBitsLength(), data.bitLength, 'Should return correct bit length')
 
     const bitBuffer = new BitBuffer()
     alphanumericData.write(bitBuffer)
-    t.same(bitBuffer.buffer, data.dataBit, 'Should write correct data to buffer')
+    t.assert.strictEqual(bitBuffer.buffer, data.dataBit, 'Should write correct data to buffer')
   })
 })

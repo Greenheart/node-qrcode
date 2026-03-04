@@ -5,7 +5,7 @@ const QRCode = require('#core/qrcode.js')
 const Utf8Renderer = require('#renderer/utf8.js')
 
 test('Utf8Renderer interface', function (t) {
-  t.type(Utf8Renderer.render, 'function',
+  t.assert.deepStrictEqual(typeof Utf8Renderer.render, 'function',
     'Should have render function')
 })
 
@@ -13,17 +13,17 @@ test('Utf8Renderer render', function (t) {
   const sampleQrData = QRCode.create('sample text', { version: 2 })
   let str
 
-  t.doesNotThrow(function () { str = Utf8Renderer.render(sampleQrData) },
+  t.assert.doesNotThrow(function () { str = Utf8Renderer.render(sampleQrData) },
     'Should not throw with only qrData param')
 
-  t.doesNotThrow(function () {
+  t.assert.doesNotThrow(function () {
     str = Utf8Renderer.render(sampleQrData, {
       margin: 10,
       scale: 1
     })
   }, 'Should not throw with options param')
 
-  t.type(str, 'string',
+  t.assert.deepStrictEqual(typeof str, 'string',
     'Should return a string')
 })
 
@@ -35,10 +35,10 @@ test('Utf8 renderToFile', function (t) {
   t.plan(5)
 
   Utf8Renderer.renderToFile(fileName, sampleQrData, function (err) {
-    t.ok(!err,
+    t.assert.ok(!err,
       'Should not generate errors with only qrData param')
 
-    t.equal(fsStub.getCall(0).args[0], fileName,
+    t.assert.strictEqual(fsStub.getCall(0).args[0], fileName,
       'Should save file with correct file name')
   })
 
@@ -46,10 +46,10 @@ test('Utf8 renderToFile', function (t) {
     margin: 10,
     scale: 1
   }, function (err) {
-    t.ok(!err,
+    t.assert.ok(!err,
       'Should not generate errors with options param')
 
-    t.equal(fsStub.getCall(0).args[0], fileName,
+    t.assert.strictEqual(fsStub.getCall(0).args[0], fileName,
       'Should save file with correct file name')
   })
 
@@ -57,7 +57,7 @@ test('Utf8 renderToFile', function (t) {
   fsStub = sinon.stub(fs, 'writeFile').callsArgWith(2, new Error())
 
   Utf8Renderer.renderToFile(fileName, sampleQrData, function (err) {
-    t.ok(err,
+    t.assert.ok(err,
       'Should fail if error occurs during save')
   })
 

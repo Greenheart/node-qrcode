@@ -16,11 +16,11 @@ function testSvgFragment (t, svgFragment, expectedTags) {
       onopentag: function (name, attribs) {
         const tag = expectedTags.shift()
 
-        t.equal(tag.name, name,
+        t.assert.strictEqual(tag.name, name,
           'Should have a ' + tag.name + ' tag')
 
         tag.attribs.forEach(function (attr) {
-          t.equal(attribs[attr.name], attr.value.toString(),
+          t.assert.strictEqual(attribs[attr.name], attr.value.toString(),
             'Should have attrib ' + attr.name + ' with value ' + attr.value)
         })
       },
@@ -45,10 +45,10 @@ function buildTest (t, data, opts, expectedTags) {
 }
 
 test('svgrender interface', function (t) {
-  t.type(SvgRenderer.render, 'function',
+  t.assert.deepStrictEqual(typeof SvgRenderer.render, 'function',
     'Should have render function')
 
-  t.type(SvgRenderer.renderToFile, 'function',
+  t.assert.deepStrictEqual(typeof SvgRenderer.renderToFile, 'function',
     'Should have renderToFile function')
 })
 
@@ -146,10 +146,10 @@ test('Svg renderToFile', function (t) {
   t.plan(5)
 
   SvgRenderer.renderToFile(fileName, sampleQrData, function (err) {
-    t.ok(!err,
+    t.assert.ok(!err,
       'Should not generate errors with only qrData param')
 
-    t.equal(fsStub.getCall(0).args[0], fileName,
+    t.assert.strictEqual(fsStub.getCall(0).args[0], fileName,
       'Should save file with correct file name')
   })
 
@@ -157,10 +157,10 @@ test('Svg renderToFile', function (t) {
     margin: 10,
     scale: 1
   }, function (err) {
-    t.ok(!err,
+    t.assert.ok(!err,
       'Should not generate errors with options param')
 
-    t.equal(fsStub.getCall(0).args[0], fileName,
+    t.assert.strictEqual(fsStub.getCall(0).args[0], fileName,
       'Should save file with correct file name')
   })
 
@@ -168,7 +168,7 @@ test('Svg renderToFile', function (t) {
   fsStub = sinon.stub(fs, 'writeFile').callsArgWith(2, new Error())
 
   SvgRenderer.renderToFile(fileName, sampleQrData, function (err) {
-    t.ok(err,
+    t.assert.ok(err,
       'Should fail if error occurs during save')
   })
 

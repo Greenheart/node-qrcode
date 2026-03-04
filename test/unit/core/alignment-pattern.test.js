@@ -55,7 +55,7 @@ test('Alignment pattern - Row/Col coords', function (t) {
 
   for (let i = 1; i <= 40; i++) {
     const pos = pattern.getRowColCoords(i)
-    t.same(pos, EXPECTED_POSITION_TABLE[i - 1], 'Should return correct coords')
+    t.assert.strictEqual(pos, EXPECTED_POSITION_TABLE[i - 1], 'Should return correct coords')
   }
 })
 
@@ -65,7 +65,7 @@ test('Alignment pattern - Positions', function (t) {
     const expectedPos = EXPECTED_POSITION_TABLE[i - 1]
     const expectedLength = (Math.pow(expectedPos.length, 2) || 3) - 3
 
-    t.equal(pos.length, expectedLength, 'Should return correct number of positions')
+    t.assert.strictEqual(pos.length, expectedLength, 'Should return correct number of positions')
 
     // For each coord value check if it's present in the expected coords table
     pos.forEach(function (position) {

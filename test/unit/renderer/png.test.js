@@ -7,16 +7,16 @@ const PngRenderer = require('#renderer/png.js')
 const StreamMock = require('../../mocks/writable-stream.js')
 
 test('PNG renderer interface', function (t) {
-  t.type(PngRenderer.render, 'function',
+  t.assert.deepStrictEqual(typeof PngRenderer.render, 'function',
     'Should have render function')
 
-  t.type(PngRenderer.renderToDataURL, 'function',
+  t.assert.deepStrictEqual(typeof PngRenderer.renderToDataURL, 'function',
     'Should have renderToDataURL function')
 
-  t.type(PngRenderer.renderToFile, 'function',
+  t.assert.deepStrictEqual(typeof PngRenderer.renderToFile, 'function',
     'Should have renderToFile function')
 
-  t.type(PngRenderer.renderToFileStream, 'function',
+  t.assert.deepStrictEqual(typeof PngRenderer.renderToFileStream, 'function',
     'Should have renderToFileStream function')
 })
 
@@ -24,31 +24,31 @@ test('PNG render', function (t) {
   const sampleQrData = QRCode.create('sample text', { version: 2 })
   let png
 
-  t.doesNotThrow(function () { png = PngRenderer.render(sampleQrData) },
+  t.assert.doesNotThrow(function () { png = PngRenderer.render(sampleQrData) },
     'Should not throw with only qrData param')
 
-  t.ok(png instanceof PNG,
+  t.assert.ok(png instanceof PNG,
     'Should return an instance of PNG')
 
-  t.equal(png.width, png.height,
+  t.assert.strictEqual(png.width, png.height,
     'Should be a square image')
 
   // modules: 25, margins: 4 * 2, scale: 4
-  t.equal(png.width, (25 + 4 * 2) * 4,
+  t.assert.strictEqual(png.width, (25 + 4 * 2) * 4,
     'Should have correct size')
 
-  t.doesNotThrow(function () {
+  t.assert.doesNotThrow(function () {
     png = PngRenderer.render(sampleQrData, {
       margin: 10,
       scale: 1
     })
   }, 'Should not throw with options param')
 
-  t.equal(png.width, png.height,
+  t.assert.strictEqual(png.width, png.height,
     'Should be a square image')
 
   // modules: 25, margins: 10 * 2, scale: 1
-  t.equal(png.width, 25 + 10 * 2,
+  t.assert.strictEqual(png.width, 25 + 10 * 2,
     'Should have correct size')
 })
 
@@ -58,25 +58,25 @@ test('PNG renderToDataURL', function (t) {
   t.plan(6)
 
   PngRenderer.renderToDataURL(sampleQrData, function (err, url) {
-    t.ok(!err,
+    t.assert.ok(!err,
       'Should not generate errors with only qrData param')
 
-    t.type(url, 'string',
+    t.assert.deepStrictEqual(typeof url, 'string',
       'Should return a string')
   })
 
   PngRenderer.renderToDataURL(sampleQrData, { margin: 10, scale: 1 },
     function (err, url) {
-      t.ok(!err, 'Should not generate errors with options param')
+      t.assert.ok(!err, 'Should not generate errors with options param')
 
-      t.type(url, 'string',
+      t.assert.deepStrictEqual(typeof url, 'string',
         'Should return a string')
 
-      t.equal(url.split(',')[0], 'data:image/png;base64',
+      t.assert.strictEqual(url.split(',')[0], 'data:image/png;base64',
         'Should have correct header')
 
       const b64png = url.split(',')[1]
-      t.equal(b64png.length % 4, 0,
+      t.assert.strictEqual(b64png.length % 4, 0,
         'Should have a correct length')
     }
   )
@@ -91,10 +91,10 @@ test('PNG renderToFile', function (t) {
   t.plan(5)
 
   PngRenderer.renderToFile(fileName, sampleQrData, function (err) {
-    t.ok(!err,
+    t.assert.ok(!err,
       'Should not generate errors with only qrData param')
 
-    t.equal(fsStub.getCall(0).args[0], fileName,
+    t.assert.strictEqual(fsStub.getCall(0).args[0], fileName,
       'Should save file with correct file name')
   })
 
@@ -102,10 +102,10 @@ test('PNG renderToFile', function (t) {
     margin: 10,
     scale: 1
   }, function (err) {
-    t.ok(!err,
+    t.assert.ok(!err,
       'Should not generate errors with options param')
 
-    t.equal(fsStub.getCall(0).args[0], fileName,
+    t.assert.strictEqual(fsStub.getCall(0).args[0], fileName,
       'Should save file with correct file name')
   })
 
@@ -114,7 +114,7 @@ test('PNG renderToFile', function (t) {
   fsStub.returns(new StreamMock().forceErrorOnWrite())
 
   PngRenderer.renderToFile(fileName, sampleQrData, function (err) {
-    t.ok(err,
+    t.assert.ok(err,
       'Should fail if error occurs during save')
   })
 
@@ -124,11 +124,11 @@ test('PNG renderToFile', function (t) {
 test('PNG renderToFileStream', function (t) {
   const sampleQrData = QRCode.create('sample text', { version: 2 })
 
-  t.doesNotThrow(function () {
+  t.assert.doesNotThrow(function () {
     PngRenderer.renderToFileStream(new StreamMock(), sampleQrData)
   }, 'Should not throw with only qrData param')
 
-  t.doesNotThrow(function () {
+  t.assert.doesNotThrow(function () {
     PngRenderer.renderToFileStream(new StreamMock(), sampleQrData, {
       margin: 10,
       scale: 1

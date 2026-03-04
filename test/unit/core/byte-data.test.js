@@ -11,26 +11,26 @@ test('Byte Data: String Input', function (t) {
 
   const byteData = new ByteData(text)
 
-  t.equal(byteData.mode, Mode.BYTE, 'Mode should be BYTE')
-  t.equal(byteData.getLength(), text.length, 'Should return correct length')
-  t.equal(byteData.getBitsLength(), textBitLength, 'Should return correct bit length')
+  t.assert.strictEqual(byteData.mode, Mode.BYTE, 'Mode should be BYTE')
+  t.assert.strictEqual(byteData.getLength(), text.length, 'Should return correct length')
+  t.assert.strictEqual(byteData.getBitsLength(), textBitLength, 'Should return correct bit length')
 
   const bitBuffer = new BitBuffer()
   byteData.write(bitBuffer)
-  t.same(bitBuffer.buffer, textByte, 'Should write correct data to buffer')
+  t.assert.strictEqual(bitBuffer.buffer, textByte, 'Should write correct data to buffer')
 
   const byteDataUtf8 = new ByteData(utf8Text)
-  t.equal(byteDataUtf8.getLength(), 12, 'Should return correct length for utf8 chars')
+  t.assert.strictEqual(byteDataUtf8.getLength(), 12, 'Should return correct length for utf8 chars')
 })
 
 test('Byte Data: Byte Input', function (t) {
   const bytes = new Uint8ClampedArray([1, 231, 32, 22])
 
   const byteData = new ByteData(bytes)
-  t.equal(byteData.getLength(), bytes.length, 'Should return correct length')
-  t.equal(byteData.getBitsLength(), bytes.length * 8, 'Should return correct bit length')
+  t.assert.strictEqual(byteData.getLength(), bytes.length, 'Should return correct length')
+  t.assert.strictEqual(byteData.getBitsLength(), bytes.length * 8, 'Should return correct bit length')
 
   const bitBuffer = new BitBuffer()
   byteData.write(bitBuffer)
-  t.same(bitBuffer.buffer, bytes, 'Should write correct data to buffer')
+  t.assert.strictEqual(bitBuffer.buffer, bytes, 'Should write correct data to buffer')
 })

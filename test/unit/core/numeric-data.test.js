@@ -41,12 +41,12 @@ test('Numeric Data', function (t) {
   testData.forEach(function (data) {
     const numericData = new NumericData(data.data)
 
-    t.equal(numericData.mode, Mode.NUMERIC, 'Mode should be NUMERIC')
-    t.equal(numericData.getLength(), data.length, 'Should return correct length')
-    t.equal(numericData.getBitsLength(), data.bitLength, 'Should return correct bit length')
+    t.assert.strictEqual(numericData.mode, Mode.NUMERIC, 'Mode should be NUMERIC')
+    t.assert.strictEqual(numericData.getLength(), data.length, 'Should return correct length')
+    t.assert.strictEqual(numericData.getBitsLength(), data.bitLength, 'Should return correct bit length')
 
     const bitBuffer = new BitBuffer()
     numericData.write(bitBuffer)
-    t.same(bitBuffer.buffer, data.dataBit, 'Should write correct data to buffer')
+    t.assert.strictEqual(bitBuffer.buffer, data.dataBit, 'Should write correct data to buffer')
   })
 })

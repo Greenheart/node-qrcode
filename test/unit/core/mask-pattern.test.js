@@ -4,7 +4,7 @@ const MaskPattern = require('#core/mask-pattern.js')
 
 test('Mask pattern - Pattern references', function (t) {
   const patternsCount = Object.keys(MaskPattern.Patterns).length
-  t.equal(patternsCount, 8, 'Should return 8 patterns')
+  t.assert.strictEqual(patternsCount, 8, 'Should return 8 patterns')
 })
 
 const expectedPattern000 = [
@@ -80,17 +80,17 @@ const expectedPattern111 = [
 ]
 
 test('MaskPattern validity', function (t) {
-  t.notOk(MaskPattern.isValid(), 'Should return false if no input')
-  t.notOk(MaskPattern.isValid(''), 'Should return false if value is not a number')
-  t.notOk(MaskPattern.isValid(-1), 'Should return false if value is not in range')
-  t.notOk(MaskPattern.isValid(8), 'Should return false if value is not in range')
+  t.assert.ok(!MaskPattern.isValid(), 'Should return false if no input')
+  t.assert.ok(!MaskPattern.isValid(''), 'Should return false if value is not a number')
+  t.assert.ok(!MaskPattern.isValid(-1), 'Should return false if value is not in range')
+  t.assert.ok(!MaskPattern.isValid(8), 'Should return false if value is not in range')
 })
 
 test('MaskPattern from value', function (t) {
-  t.equal(MaskPattern.from(5), 5, 'Should return correct mask pattern from a number')
-  t.equal(MaskPattern.from('5'), 5, 'Should return correct mask pattern from a string')
-  t.equal(MaskPattern.from(-1), undefined, 'Should return undefined if value is invalid')
-  t.equal(MaskPattern.from(null), undefined, 'Should return undefined if value is null')
+  t.assert.strictEqual(MaskPattern.from(5), 5, 'Should return correct mask pattern from a number')
+  t.assert.strictEqual(MaskPattern.from('5'), 5, 'Should return correct mask pattern from a string')
+  t.assert.strictEqual(MaskPattern.from(-1), undefined, 'Should return undefined if value is invalid')
+  t.assert.strictEqual(MaskPattern.from(null), undefined, 'Should return undefined if value is null')
 })
 
 test('Mask pattern - Apply mask', function (t) {
@@ -103,7 +103,7 @@ test('Mask pattern - Apply mask', function (t) {
   for (let p = 0; p < patterns; p++) {
     const matrix = new BitMatrix(6)
     MaskPattern.applyMask(p, matrix)
-    t.same(matrix.data, new Uint8Array(expectedPatterns[p]), 'Should return correct pattern')
+    t.assert.strictEqual(matrix.data, new Uint8Array(expectedPatterns[p]), 'Should return correct pattern')
   }
 
   const matrix = new BitMatrix(2)
@@ -113,9 +113,9 @@ test('Mask pattern - Apply mask', function (t) {
   matrix.set(1, 1, false, true)
   MaskPattern.applyMask(0, matrix)
 
-  t.same(matrix.data, new Uint8Array([false, false, false, false]), 'Should leave reserved bit unchanged')
+  t.assert.strictEqual(matrix.data, new Uint8Array([false, false, false, false]), 'Should leave reserved bit unchanged')
 
-  t.throws(function () { MaskPattern.applyMask(-1, new BitMatrix(1)) }, 'Should throw if pattern is invalid')
+  t.assert.throws(function () { MaskPattern.applyMask(-1, new BitMatrix(1)) }, 'Should throw if pattern is invalid')
 })
 
 test('Mask pattern - Penalty N1', function (t) {
@@ -134,28 +134,28 @@ test('Mask pattern - Penalty N1', function (t) {
     0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1
   ]
 
-  t.equal(MaskPattern.getPenaltyN1(matrix), 59,
+  t.assert.strictEqual(MaskPattern.getPenaltyN1(matrix), 59,
     'Should return correct penalty points')
 
   matrix = new BitMatrix(6)
   matrix.data = expectedPattern000
 
-  t.equal(MaskPattern.getPenaltyN1(matrix), 0,
+  t.assert.strictEqual(MaskPattern.getPenaltyN1(matrix), 0,
     'Should return correct penalty points')
 
   matrix.data = expectedPattern001
 
-  t.equal(MaskPattern.getPenaltyN1(matrix), 24,
+  t.assert.strictEqual(MaskPattern.getPenaltyN1(matrix), 24,
     'Should return correct penalty points')
 
   matrix.data = expectedPattern010
 
-  t.equal(MaskPattern.getPenaltyN1(matrix), 24,
+  t.assert.strictEqual(MaskPattern.getPenaltyN1(matrix), 24,
     'Should return correct penalty points')
 
   matrix.data = expectedPattern101
 
-  t.equal(MaskPattern.getPenaltyN1(matrix), 20,
+  t.assert.strictEqual(MaskPattern.getPenaltyN1(matrix), 20,
     'Should return correct penalty points')
 })
 
@@ -172,23 +172,23 @@ test('Mask pattern - Penalty N2', function (t) {
     1, 1, 0, 0, 1, 0, 1, 1
   ]
 
-  t.equal(MaskPattern.getPenaltyN2(matrix), 45,
+  t.assert.strictEqual(MaskPattern.getPenaltyN2(matrix), 45,
     'Should return correct penalty points')
 
   matrix = new BitMatrix(6)
   matrix.data = expectedPattern000
 
-  t.equal(MaskPattern.getPenaltyN2(matrix), 0,
+  t.assert.strictEqual(MaskPattern.getPenaltyN2(matrix), 0,
     'Should return correct penalty points')
 
   matrix.data = expectedPattern010
 
-  t.equal(MaskPattern.getPenaltyN2(matrix), 30,
+  t.assert.strictEqual(MaskPattern.getPenaltyN2(matrix), 30,
     'Should return correct penalty points')
 
   matrix.data = expectedPattern100
 
-  t.equal(MaskPattern.getPenaltyN2(matrix), 36,
+  t.assert.strictEqual(MaskPattern.getPenaltyN2(matrix), 36,
     'Should return correct penalty points')
 })
 
@@ -208,7 +208,7 @@ test('Mask pattern - Penalty N3', function (t) {
     1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0
   ]
 
-  t.equal(MaskPattern.getPenaltyN3(matrix), 160,
+  t.assert.strictEqual(MaskPattern.getPenaltyN3(matrix), 160,
     'Should return correct penalty points')
 
   matrix.data = [
@@ -225,7 +225,7 @@ test('Mask pattern - Penalty N3', function (t) {
     1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1
   ]
 
-  t.equal(MaskPattern.getPenaltyN3(matrix), 280,
+  t.assert.strictEqual(MaskPattern.getPenaltyN3(matrix), 280,
     'Should return correct penalty points')
 })
 
@@ -233,19 +233,19 @@ test('Mask pattern - Penalty N4', function (t) {
   const matrix = new BitMatrix(10)
   matrix.data = new Array(50).fill(1).concat(new Array(50).fill(0))
 
-  t.equal(MaskPattern.getPenaltyN4(matrix), 0,
+  t.assert.strictEqual(MaskPattern.getPenaltyN4(matrix), 0,
     'Should return correct penalty points')
 
   const matrix2 = new BitMatrix(21)
   matrix2.data = new Array(190).fill(1).concat(new Array(251).fill(0))
 
-  t.equal(MaskPattern.getPenaltyN4(matrix2), 10,
+  t.assert.strictEqual(MaskPattern.getPenaltyN4(matrix2), 10,
     'Should return correct penalty points')
 
   const matrix3 = new BitMatrix(10)
   matrix3.data = new Array(22).fill(1).concat(new Array(78).fill(0))
 
-  t.equal(MaskPattern.getPenaltyN4(matrix3), 50,
+  t.assert.strictEqual(MaskPattern.getPenaltyN4(matrix3), 50,
     'Should return correct penalty points')
 })
 
@@ -266,8 +266,8 @@ test('Mask pattern - Best mask', function (t) {
   ]
 
   const mask = MaskPattern.getBestMask(matrix, function () {})
-  t.ok(!isNaN(mask), 'Should return a number')
+  t.assert.ok(!isNaN(mask), 'Should return a number')
 
-  t.ok(mask >= 0 && mask < 8,
+  t.assert.ok(mask >= 0 && mask < 8,
     'Should return a number in range 0,7')
 })

@@ -4,10 +4,10 @@ const QRCode = require('#core/qrcode.js')
 const CanvasRenderer = require('#renderer/canvas.js')
 
 test('CanvasRenderer interface', function (t) {
-  t.type(CanvasRenderer.render, 'function',
+  t.assert.deepStrictEqual(typeof CanvasRenderer.render, 'function',
     'Should have render function')
 
-  t.type(CanvasRenderer.renderToDataURL, 'function',
+  t.assert.deepStrictEqual(typeof CanvasRenderer.renderToDataURL, 'function',
     'Should have renderToDataURL function')
 })
 
@@ -24,13 +24,13 @@ test('CanvasRenderer render', function (t) {
   const sampleQrData = QRCode.create('sample text', { version: 2 })
   let canvasEl
 
-  t.doesNotThrow(function () { canvasEl = CanvasRenderer.render(sampleQrData) },
+  t.assert.doesNotThrow(function () { canvasEl = CanvasRenderer.render(sampleQrData) },
     'Should not throw if canvas is not provided')
 
-  t.ok(canvasEl instanceof Canvas,
+  t.assert.ok(canvasEl instanceof Canvas,
     'Should return a new canvas object')
 
-  t.doesNotThrow(function () {
+  t.assert.doesNotThrow(function () {
     canvasEl = CanvasRenderer.render(sampleQrData, {
       margin: 10,
       scale: 1
@@ -38,15 +38,15 @@ test('CanvasRenderer render', function (t) {
   }, 'Should not throw with options param')
 
   // modules: 25, margins: 10 * 2, scale: 1
-  t.equal(canvasEl.width, 25 + 10 * 2,
+  t.assert.strictEqual(canvasEl.width, 25 + 10 * 2,
     'Should have correct size')
 
-  t.equal(canvasEl.width, canvasEl.height,
+  t.assert.strictEqual(canvasEl.width, canvasEl.height,
     'Should be a square image')
 
   global.document = undefined
 
-  t.throws(function () { canvasEl = CanvasRenderer.render(sampleQrData) },
+  t.assert.throws(function () { canvasEl = CanvasRenderer.render(sampleQrData) },
     'Should throw if canvas cannot be created')
 })
 
@@ -54,10 +54,10 @@ test('CanvasRenderer render to provided canvas', function (t) {
   const sampleQrData = QRCode.create('sample text', { version: 2 })
   const canvasEl = createCanvas(200, 200)
 
-  t.doesNotThrow(function () { CanvasRenderer.render(sampleQrData, canvasEl) },
+  t.assert.doesNotThrow(function () { CanvasRenderer.render(sampleQrData, canvasEl) },
     'Should not throw with only qrData and canvas param')
 
-  t.doesNotThrow(function () {
+  t.assert.doesNotThrow(function () {
     CanvasRenderer.render(sampleQrData, canvasEl, {
       margin: 10,
       scale: 1
@@ -65,10 +65,10 @@ test('CanvasRenderer render to provided canvas', function (t) {
   }, 'Should not throw with options param')
 
   // modules: 25, margins: 10 * 2, scale: 1
-  t.equal(canvasEl.width, 25 + 10 * 2,
+  t.assert.strictEqual(canvasEl.width, 25 + 10 * 2,
     'Should have correct size')
 
-  t.equal(canvasEl.width, canvasEl.height,
+  t.assert.strictEqual(canvasEl.width, canvasEl.height,
     'Should be a square image')
 })
 
@@ -85,10 +85,10 @@ test('CanvasRenderer renderToDataURL', function (t) {
   const sampleQrData = QRCode.create('sample text', { version: 2 })
   let url
 
-  t.doesNotThrow(function () { url = CanvasRenderer.renderToDataURL(sampleQrData) },
+  t.assert.doesNotThrow(function () { url = CanvasRenderer.renderToDataURL(sampleQrData) },
     'Should not throw if canvas is not provided')
 
-  t.doesNotThrow(function () {
+  t.assert.doesNotThrow(function () {
     url = CanvasRenderer.renderToDataURL(sampleQrData, {
       margin: 10,
       scale: 1,
@@ -96,14 +96,14 @@ test('CanvasRenderer renderToDataURL', function (t) {
     })
   }, 'Should not throw with options param')
 
-  t.type(url, 'string',
+  t.assert.deepStrictEqual(typeof url, 'string',
     'Should return a string')
 
-  t.equal(url.split(',')[0], 'data:image/png;base64',
+  t.assert.strictEqual(url.split(',')[0], 'data:image/png;base64',
     'Should have correct header')
 
   const b64png = url.split(',')[1]
-  t.equal(b64png.length % 4, 0,
+  t.assert.strictEqual(b64png.length % 4, 0,
     'Should have a correct length')
 
   global.document = undefined
@@ -114,11 +114,11 @@ test('CanvasRenderer renderToDataURL to provided canvas', function (t) {
   const canvasEl = createCanvas(200, 200)
   let url
 
-  t.doesNotThrow(function () {
+  t.assert.doesNotThrow(function () {
     url = CanvasRenderer.renderToDataURL(sampleQrData, canvasEl)
   }, 'Should not throw with only qrData and canvas param')
 
-  t.doesNotThrow(function () {
+  t.assert.doesNotThrow(function () {
     url = CanvasRenderer.renderToDataURL(sampleQrData, canvasEl, {
       margin: 10,
       scale: 1,
@@ -126,14 +126,14 @@ test('CanvasRenderer renderToDataURL to provided canvas', function (t) {
     })
   }, 'Should not throw with options param')
 
-  t.type(url, 'string',
+  t.assert.deepStrictEqual(typeof url, 'string',
     'Should return a string')
 
-  t.equal(url.split(',')[0], 'data:image/png;base64',
+  t.assert.strictEqual(url.split(',')[0], 'data:image/png;base64',
     'Should have correct header')
 
   const b64png = url.split(',')[1]
-  t.equal(b64png.length % 4, 0,
+  t.assert.strictEqual(b64png.length % 4, 0,
     'Should have a correct length')
 })
 
@@ -163,23 +163,23 @@ test('CanvasRenderer renderToBlob', function (t) {
   const sampleQrData = QRCode.create('sample text', { version: 2 })
   let imageBlob
 
-  t.doesNotThrow(function () { CanvasRenderer.renderToBlob((blob) => {}, sampleQrData) },
+  t.assert.doesNotThrow(function () { CanvasRenderer.renderToBlob((blob) => {}, sampleQrData) },
     'Should not throw if canvas is not provided')
 
-  t.doesNotThrow(function () {
+  t.assert.doesNotThrow(function () {
     CanvasRenderer.renderToBlob((blob) => {
       imageBlob = blob
 
-      t.type(imageBlob, 'Blob',
+      t.assert.ok(imageBlob instanceof Blob,
         'Should return a Blob object')
 
-      t.equal(imageBlob.toString('base64'), '[object Blob]',
+      t.assert.strictEqual(imageBlob.toString('base64'), '[object Blob]',
         'Blob data cannot be converted to base64 encoding')
 
-      t.equal(imageBlob.size % 4, 0,
+      t.assert.strictEqual(imageBlob.size % 4, 0,
         'Should have a correct size')
 
-      t.equal(imageBlob.type, 'image/png',
+      t.assert.strictEqual(imageBlob.type, 'image/png',
         'Should have a correct type value')
     }, sampleQrData, {
       margin: 10,

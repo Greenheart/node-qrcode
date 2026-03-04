@@ -17,7 +17,7 @@ test('Format encoded info', function (t) {
   for (let l = 0; l < levels.length; l++) {
     for (let p = 0; p < patterns; p++) {
       const bch = FormatInfo.getEncodedBits(levels[l], p)
-      t.equal(bch, EXPECTED_FORMAT_BITS[l][p], 'Should return correct bits')
+      t.assert.strictEqual(bch, EXPECTED_FORMAT_BITS[l][p], 'Should return correct bits')
     }
   }
 })

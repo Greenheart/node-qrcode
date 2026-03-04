@@ -71,40 +71,40 @@ const EXPECTED_VERSION_BITS = [
 ]
 
 test('Version validity', function (t) {
-  t.notOk(VersionCheck.isValid(), 'Should return false if no input')
-  t.notOk(VersionCheck.isValid(''), 'Should return false if version is not a number')
-  t.notOk(VersionCheck.isValid(0), 'Should return false if version is not in range')
-  t.notOk(VersionCheck.isValid(41), 'Should return false if version is not in range')
+  t.assert.ok(!VersionCheck.isValid(), 'Should return false if no input')
+  t.assert.ok(!VersionCheck.isValid(''), 'Should return false if version is not a number')
+  t.assert.ok(!VersionCheck.isValid(0), 'Should return false if version is not in range')
+  t.assert.ok(!VersionCheck.isValid(41), 'Should return false if version is not in range')
 })
 
 test('Version from value', function (t) {
-  t.equal(Version.from(5), 5, 'Should return correct version from a number')
-  t.equal(Version.from('5'), 5, 'Should return correct version from a string')
-  t.equal(Version.from(0, 1), 1, 'Should return default value if version is invalid')
-  t.equal(Version.from(null, 1), 1, 'Should return default value if version is undefined')
+  t.assert.strictEqual(Version.from(5), 5, 'Should return correct version from a number')
+  t.assert.strictEqual(Version.from('5'), 5, 'Should return correct version from a string')
+  t.assert.strictEqual(Version.from(0, 1), 1, 'Should return default value if version is invalid')
+  t.assert.strictEqual(Version.from(null, 1), 1, 'Should return default value if version is undefined')
 })
 
 test('Version capacity', function (t) {
-  t.throws(function () { Version.getCapacity() }, 'Should throw if version is undefined')
-  t.throws(function () { Version.getCapacity('') }, 'Should throw if version is not a number')
-  t.throws(function () { Version.getCapacity(0) }, 'Should throw if version is not in range')
-  t.throws(function () { Version.getCapacity(41) }, 'Should throw if version is not in range')
+  t.assert.throws(function () { Version.getCapacity() }, 'Should throw if version is undefined')
+  t.assert.throws(function () { Version.getCapacity('') }, 'Should throw if version is not a number')
+  t.assert.throws(function () { Version.getCapacity(0) }, 'Should throw if version is not in range')
+  t.assert.throws(function () { Version.getCapacity(41) }, 'Should throw if version is not in range')
 
   for (let l = 0; l < EC_LEVELS.length; l++) {
     for (let i = 1; i <= 40; i++) {
-      t.equal(Version.getCapacity(i, EC_LEVELS[l], Mode.NUMERIC),
+      t.assert.strictEqual(Version.getCapacity(i, EC_LEVELS[l], Mode.NUMERIC),
         EXPECTED_NUMERIC_CAPACITY[i - 1][l], 'Should return correct numeric mode capacity')
 
-      t.equal(Version.getCapacity(i, EC_LEVELS[l], Mode.ALPHANUMERIC),
+      t.assert.strictEqual(Version.getCapacity(i, EC_LEVELS[l], Mode.ALPHANUMERIC),
         EXPECTED_ALPHANUMERIC_CAPACITY[i - 1][l], 'Should return correct alphanumeric mode capacity')
 
-      t.equal(Version.getCapacity(i, EC_LEVELS[l], Mode.KANJI),
+      t.assert.strictEqual(Version.getCapacity(i, EC_LEVELS[l], Mode.KANJI),
         EXPECTED_KANJI_CAPACITY[i - 1][l], 'Should return correct kanji mode capacity')
 
-      t.equal(Version.getCapacity(i, EC_LEVELS[l], Mode.BYTE),
+      t.assert.strictEqual(Version.getCapacity(i, EC_LEVELS[l], Mode.BYTE),
         EXPECTED_BYTE_CAPACITY[i - 1][l], 'Should return correct byte mode capacity')
 
-      t.equal(Version.getCapacity(i, EC_LEVELS[l]),
+      t.assert.strictEqual(Version.getCapacity(i, EC_LEVELS[l]),
         EXPECTED_BYTE_CAPACITY[i - 1][l], 'Should return correct byte mode capacity')
     }
   }
@@ -117,13 +117,13 @@ test('Version best match', function (t) {
         const capacity = expectedCapacity[v][l]
         const data = new DataCtor(new Array(capacity + 1).join('-'))
 
-        t.equal(Version.getBestVersionForData(data, EC_LEVELS[l]), v + 1, 'Should return best version')
-        t.equal(Version.getBestVersionForData([data], EC_LEVELS[l]), v + 1, 'Should return best version')
+        t.assert.strictEqual(Version.getBestVersionForData(data, EC_LEVELS[l]), v + 1, 'Should return best version')
+        t.assert.strictEqual(Version.getBestVersionForData([data], EC_LEVELS[l]), v + 1, 'Should return best version')
 
         if (l === 1) {
-          t.equal(Version.getBestVersionForData(data, null), v + 1,
+          t.assert.strictEqual(Version.getBestVersionForData(data, null), v + 1,
             'Should return best version for ECLevel.M if error level is undefined')
-          t.equal(Version.getBestVersionForData([data], null), v + 1,
+          t.assert.strictEqual(Version.getBestVersionForData([data], null), v + 1,
             'Should return best version for ECLevel.M if error level is undefined')
         }
       }
@@ -137,11 +137,11 @@ test('Version best match', function (t) {
         new DataCtor(new Array(Math.floor(exceededCapacity / 2) + 1).join('-'))
       ]
 
-      t.notOk(Version.getBestVersionForData(tooBigData, EC_LEVELS[i]),
+      t.assert.ok(!Version.getBestVersionForData(tooBigData, EC_LEVELS[i]),
         'Should return undefined if data is too big')
-      t.notOk(Version.getBestVersionForData([tooBigData], EC_LEVELS[i]),
+      t.assert.ok(!Version.getBestVersionForData([tooBigData], EC_LEVELS[i]),
         'Should return undefined if data is too big')
-      t.notOk(Version.getBestVersionForData(tooBigDataArray, EC_LEVELS[i]),
+      t.assert.ok(!Version.getBestVersionForData(tooBigDataArray, EC_LEVELS[i]),
         'Should return undefined if data is too big')
     }
   }
@@ -151,10 +151,10 @@ test('Version best match', function (t) {
   testBestVersionForCapacity(EXPECTED_KANJI_CAPACITY, KanjiData)
   testBestVersionForCapacity(EXPECTED_BYTE_CAPACITY, ByteData)
 
-  t.ok(Version.getBestVersionForData([new ByteData('abc'), new NumericData('1234')]),
+  t.assert.ok(Version.getBestVersionForData([new ByteData('abc'), new NumericData('1234')]),
     'Should return a version number if input array is valid')
 
-  t.equal(Version.getBestVersionForData([]), 1,
+  t.assert.strictEqual(Version.getBestVersionForData([]), 1,
     'Should return 1 if array is empty')
 })
 
@@ -162,12 +162,12 @@ test('Version encoded info', function (t) {
   let v
 
   for (v = 0; v < 7; v++) {
-    t.throws(function () { Version.getEncodedBits(v) },
+    t.assert.throws(function () { Version.getEncodedBits(v) },
       'Should throw if version is invalid or less than 7')
   }
 
   for (v = 7; v <= 40; v++) {
     const bch = Version.getEncodedBits(v)
-    t.equal(bch, EXPECTED_VERSION_BITS[v - 7], 'Should return correct bits')
+    t.assert.strictEqual(bch, EXPECTED_VERSION_BITS[v - 7], 'Should return correct bits')
   }
 })

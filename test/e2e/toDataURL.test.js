@@ -7,28 +7,28 @@ const Helpers = require('#test/helpers.js')
 test('toDataURL - no promise available', function (t) {
   Helpers.removeNativePromise()
 
-  t.throws(function () { QRCode.toDataURL() },
+  t.assert.throws(function () { QRCode.toDataURL() },
     'Should throw if no arguments are provided')
 
-  t.throws(function () { QRCode.toDataURL(function () {}) },
+  t.assert.throws(function () { QRCode.toDataURL(function () {}) },
     'Should throw if text is not provided')
 
-  t.throws(function () { QRCode.toDataURL('some text') },
+  t.assert.throws(function () { QRCode.toDataURL('some text') },
     'Should throw if a callback is not provided')
 
-  t.throws(function () { QRCode.toDataURL('some text', {}) },
+  t.assert.throws(function () { QRCode.toDataURL('some text', {}) },
     'Should throw if a callback is not a function')
 
-  t.throws(function () { QRCodeBrowser.toDataURL() },
+  t.assert.throws(function () { QRCodeBrowser.toDataURL() },
     'Should throw if no arguments are provided (browser)')
 
-  t.throws(function () { QRCodeBrowser.toDataURL(function () {}) },
+  t.assert.throws(function () { QRCodeBrowser.toDataURL(function () {}) },
     'Should throw if text is not provided (browser)')
 
-  t.throws(function () { QRCodeBrowser.toDataURL('some text') },
+  t.assert.throws(function () { QRCodeBrowser.toDataURL('some text') },
     'Should throw if a callback is not provided (browser)')
 
-  t.throws(function () { QRCodeBrowser.toDataURL('some text', {}) },
+  t.assert.throws(function () { QRCodeBrowser.toDataURL('some text', {}) },
     'Should throw if a callback is not a function (browser)')
 
   Helpers.restoreNativePromise()
@@ -55,15 +55,15 @@ test('toDataURL - image/png', function (t) {
 
   t.plan(8)
 
-  t.throws(function () { QRCode.toDataURL() },
+  t.assert.throws(function () { QRCode.toDataURL() },
     'Should throw if no arguments are provided')
 
   QRCode.toDataURL('i am a pony!', {
     errorCorrectionLevel: 'L',
     type: 'image/png'
   }, function (err, url) {
-    t.ok(!err, 'there should be no error ' + err)
-    t.equal(url, expectedDataURL,
+    t.assert.ok(!err, 'there should be no error ' + err)
+    t.assert.strictEqual(url, expectedDataURL,
       'url should match expected value for error correction L')
   })
 
@@ -72,18 +72,18 @@ test('toDataURL - image/png', function (t) {
     errorCorrectionLevel: 'H',
     type: 'image/png'
   }, function (err, url) {
-    t.ok(err, 'there should be an error ')
-    t.notOk(url, 'url should be null')
+    t.assert.ok(err, 'there should be an error ')
+    t.assert.ok(!url, 'url should be null')
   })
 
-  t.equal(typeof QRCode.toDataURL('i am a pony!').then, 'function',
+  t.assert.strictEqual(typeof QRCode.toDataURL('i am a pony!').then, 'function',
     'Should return a promise')
 
   QRCode.toDataURL('i am a pony!', {
     errorCorrectionLevel: 'L',
     type: 'image/png'
   }).then(function (url) {
-    t.equal(url, expectedDataURL,
+    t.assert.strictEqual(url, expectedDataURL,
       'url should match expected value for error correction L (promise)')
   })
 
@@ -92,7 +92,7 @@ test('toDataURL - image/png', function (t) {
     errorCorrectionLevel: 'H',
     type: 'image/png'
   }).catch(function (err) {
-    t.ok(err, 'there should be an error (promise)')
+    t.assert.ok(err, 'there should be an error (promise)')
   })
 })
 
@@ -118,10 +118,10 @@ test('Canvas toDataURL - image/png', function (t) {
 
   t.plan(11)
 
-  t.throws(function () { QRCodeBrowser.toDataURL() },
+  t.assert.throws(function () { QRCodeBrowser.toDataURL() },
     'Should throw if no arguments are provided')
 
-  t.throws(function () { QRCodeBrowser.toDataURL(function () {}) },
+  t.assert.throws(function () { QRCodeBrowser.toDataURL(function () {}) },
     'Should throw if text is not provided')
 
   const canvas = createCanvas(200, 200)
@@ -129,8 +129,8 @@ test('Canvas toDataURL - image/png', function (t) {
     errorCorrectionLevel: 'H',
     type: 'image/png'
   }, function (err, url) {
-    t.ok(!err, 'there should be no error ' + err)
-    t.equal(url, expectedDataURL, 'url generated should match expected value')
+    t.assert.ok(!err, 'there should be no error ' + err)
+    t.assert.strictEqual(url, expectedDataURL, 'url generated should match expected value')
   })
 
   QRCodeBrowser.toDataURL(canvas, 'i am a pony!', {
@@ -138,15 +138,15 @@ test('Canvas toDataURL - image/png', function (t) {
     errorCorrectionLevel: 'H',
     type: 'image/png'
   }, function (err, url) {
-    t.ok(err, 'there should be an error ')
-    t.notOk(url, 'url should be null')
+    t.assert.ok(err, 'there should be an error ')
+    t.assert.ok(!url, 'url should be null')
   })
 
   QRCodeBrowser.toDataURL(canvas, 'i am a pony!', {
     errorCorrectionLevel: 'H',
     type: 'image/png'
   }).then(function (url) {
-    t.equal(url, expectedDataURL, 'url generated should match expected value (promise)')
+    t.assert.strictEqual(url, expectedDataURL, 'url generated should match expected value (promise)')
   })
 
   QRCodeBrowser.toDataURL(canvas, 'i am a pony!', {
@@ -154,7 +154,7 @@ test('Canvas toDataURL - image/png', function (t) {
     errorCorrectionLevel: 'H',
     type: 'image/png'
   }).catch(function (err) {
-    t.ok(err, 'there should be an error (promise)')
+    t.assert.ok(err, 'there should be an error (promise)')
   })
 
   // Mock document object
@@ -170,14 +170,14 @@ test('Canvas toDataURL - image/png', function (t) {
     errorCorrectionLevel: 'H',
     type: 'image/png'
   }, function (err, url) {
-    t.ok(!err, 'there should be no error ' + err)
-    t.equal(url, expectedDataURL, 'url generated should match expected value')
+    t.assert.ok(!err, 'there should be no error ' + err)
+    t.assert.strictEqual(url, expectedDataURL, 'url generated should match expected value')
   })
 
   QRCodeBrowser.toDataURL('i am a pony!', {
     errorCorrectionLevel: 'H',
     type: 'image/png'
   }).then(function (url) {
-    t.equal(url, expectedDataURL, 'url generated should match expected value (promise)')
+    t.assert.strictEqual(url, expectedDataURL, 'url generated should match expected value (promise)')
   })
 })

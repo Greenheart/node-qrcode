@@ -4,10 +4,10 @@ const QRCode = require('#lib(index.js')
 const StreamMock = require('../mocks/writable-stream.js')
 
 test('toFileStream png', function (t) {
-  t.throws(function () { QRCode.toFileStream('some text') },
+  t.assert.throws(function () { QRCode.toFileStream('some text') },
     'Should throw if stream is not provided')
 
-  t.throws(function () { QRCode.toFileStream(new StreamMock()) },
+  t.assert.throws(function () { QRCode.toFileStream(new StreamMock()) },
     'Should throw if text is not provided')
 
   const fstream = new StreamMock()
@@ -19,7 +19,7 @@ test('toFileStream png', function (t) {
     type: 'image/png'
   })
 
-  t.ok(spy.neverCalledWith('error'),
+  t.assert.ok(spy.neverCalledWith('error'),
     'There should be no error')
 
   spy.restore()
@@ -32,7 +32,7 @@ test('toFileStream png with write error', function (t) {
   t.plan(2)
 
   fstreamErr.on('error', function (e) {
-    t.ok(e, 'Should return an error')
+    t.assert.ok(e, 'Should return an error')
   })
 })
 
@@ -43,7 +43,7 @@ test('toFileStream png with qrcode error', function (t) {
   t.plan(2)
 
   fstreamErr.on('error', function (e) {
-    t.ok(e, 'Should return an error')
+    t.assert.ok(e, 'Should return an error')
   })
 
   QRCode.toFileStream(fstreamErr, bigString)
