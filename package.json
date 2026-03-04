@@ -36,10 +36,10 @@
     "browser": "node examples/clientsideserver.js"
   },
   "imports": {
-    "#core": "./src/lib/core/*",
-    "#renderer": "./src/lib/renderer/*",
-    "#lib": "./src/lib/*",
-    "#test": "./test/*"
+    "#core/*": "./lib/core/*",
+    "#renderer/*": "./lib/renderer/*",
+    "#lib/*": "./lib/*",
+    "#test/*": "./test/*"
   },
   "bin": {
     "qrcode": "./bin/qrcode"
