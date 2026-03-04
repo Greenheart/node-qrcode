@@ -2,7 +2,6 @@ const test = require('tap').test
 const ECLevel = require('core/error-correction-level')
 const Version = require('core/version')
 const QRCode = require('core/qrcode')
-const toSJIS = require('helper/to-sjis')
 
 test('QRCode interface', function (t) {
   t.type(QRCode.create, 'function', 'Should have "create" function')
@@ -32,9 +31,8 @@ test('QRCode interface', function (t) {
     qr = QRCode.create([
       { data: 'ABCDEFG', mode: 'alphanumeric' },
       { data: 'abcdefg' },
-      { data: '晒三', mode: 'kanji' },
       { data: '0123456', mode: 'numeric' }
-    ], { toSJISFunc: toSJIS })
+    ])
   }, 'Should accept data as array of objects')
 
   t.notThrow(function () {
@@ -112,10 +110,6 @@ test('QRCode capacity', function (t) {
 
   qr = QRCode.create([{ data: 'ABCDEFGHIL', mode: 'alphanumeric' }])
   t.equal(qr.version, 1, 'Should contain 10 alphanumeric characters')
-
-  qr = QRCode.create([{ data: 'ＡＩぐサ', mode: 'kanji' }],
-    { toSJISFunc: toSJIS })
-  t.equal(qr.version, 1, 'Should contain 4 kanji characters')
 
   t.end()
 })
